@@ -461,8 +461,8 @@
     });
   });
 
-  /* ===== Первый экран: сцена «рутина делается сама» =====
-     Три акта по пунктам списка: заявка уходит в CRM, бот отвечает клиенту, собирается сводка.
+  /* ===== Первый экран: сцена «ассистент работает сам» =====
+     Три акта по пунктам списка: деньги собираются в один учёт, ассистент пишет о потере, приходит сводка.
      Пока идёт акт, у пункта заполняется круг; акт закончился — пункт зачёркнут.
      После третьего карточка списка уходит, из стопки выезжает следующая, и всё сначала.
      Само движение внутри актов — CSS (класс .play), здесь только порядок. */
@@ -473,7 +473,7 @@
     var g1 = $(".stack .g1"), g2 = $(".stack .g2");
     if (reduce || !card.animate) return; // остаётся статичная сцена из разметки
 
-    var DUR = [3500, 3900, 3800]; // длительность актов, мс
+    var DUR = [3900, 4500, 3400]; // длительность актов, мс
     var SHADOW_ON = "0 1px 2px rgba(23,23,23,.04), 0 12px 32px rgba(23,23,23,.08)";
     var SHADOW_OFF = "0 1px 2px rgba(23,23,23,0), 0 12px 32px rgba(23,23,23,0)";
     var gen = 0; // номер запуска: уход с экрана или клик по пункту обрывает текущий цикл
@@ -552,49 +552,49 @@
     });
   })();
 
-  /* ===== Блок 2: сцена «нейросеть кликает в таблице» =====
-     Четыре акта по списку поломок:
-       1. медленно — курсор нейросети ползёт к ячейке, стрелки часов крутятся;
-       2. снесло данные — удаляет строку, потом выделяет всё и стирает;
-       3. только пока включён компьютер — экран гаснет, курсор замирает на полпути;
-       4. вёл сам — руководитель дописывает строку руками.
+  /* Печать текста по буквам. step — ожидание сцены: бросает, если запуск устарел. */
+  async function typeInto(el, text, ms, step) {
+    for (var k = 1; k <= text.length; k++) {
+      el.textContent = text.slice(0, k);
+      await step(ms);
+    }
+  }
+
+  /* ===== Блок 2: сцена «владелец сводит таблицу руками» =====
+     Четыре акта по списку болей:
+       1. учёт руками — курсор «вы» переносит числа из касс в таблицу, часы идут;
+       2. сверка по выгрузкам — число из банка не сходится с проданным;
+       3. зарплаты — курсор отмечает каждую строку сам;
+       4. задачи в чатах — сообщение с задачей уезжает вверх под другими.
      У пункта списка заполняется круг, в конце акта появляется крест. В финале «срабатывает» вывод. */
   (function () {
     var scene = $("#why-scene"), list = $("#fails");
     if (!scene || !list) return;
-    var board = $(".b2", scene), sheet = $(".sheet", scene), head = $(".sh-head", scene);
-    var rows = $$(".sh-body .sh-row", scene), lastRow = rows[rows.length - 1];
-    var ai = $(".cur.ai", scene), me = $(".cur.me", scene);
-    var fails = $$(".fail", list), callout = $(".callout");
-    if (reduce || !board.animate) return; // остаётся целая таблица и список с крестами
+    var board = $(".b2", scene), sheet = $(".sheet", scene);
+    var rows = $$(".sh-body .sh-row", scene), srcs = $$(".src", scene);
+    var pays = $$(".pay-r", scene), msgs = $$(".sh-chat .bub", scene);
+    var me = $(".cur.me", scene);
+    var fails = $$(".fail", list), callout = $(".why .callout");
+    if (reduce || !board.animate) return; // остаётся заполненная таблица и список с крестами
 
-    var lastCells = $$("span", lastRow);
-    var lastText = lastCells.map(function (c) { return c.textContent; });
-    var DUR = [3900, 4400, 3600, 4000];
+    function cell(r, n) { return rows[r].children[n]; }
+    var typed = [cell(0, 1), cell(1, 1), cell(0, 2)];
+    var texts = typed.map(function (c) { return c.textContent; });
+    var DUR = [4300, 3300, 3500, 3900];
     var gen = 0, anims = [];
     var STOP = {}; // так прерывается акт, когда запуск устарел
 
     function track(a) { anims.push(a); return a; }
-    function cell(row, n) { return row.children[n]; }
-
-    /* --- курсоры --- */
     function place(cur, p) { cur._p = p; cur.style.transform = "translate(" + p[0] + "px," + p[1] + "px)"; }
     function point(el, fx, fy) {
       var b = board.getBoundingClientRect(), r = el.getBoundingClientRect();
       return [r.left - b.left + r.width * fx, r.top - b.top + r.height * fy];
     }
-    function lerp(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
-    function move(cur, p, dur, easing) {
+    function move(cur, p, dur) {
       var a = track(cur.animate(
         [{ transform: "translate(" + cur._p[0] + "px," + cur._p[1] + "px)" }, { transform: "translate(" + p[0] + "px," + p[1] + "px)" }],
-        { duration: dur, easing: easing || "cubic-bezier(.45,0,.2,1)", fill: "forwards" }));
-      cur._move = a;
+        { duration: dur, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }));
       return a.finished.then(function () { place(cur, p); a.cancel(); });
-    }
-    function freeze(cur) { // остановить на полпути и запомнить место
-      var m = new DOMMatrixReadOnly(getComputedStyle(cur).transform);
-      if (cur._move) cur._move.cancel();
-      place(cur, [m.m41, m.m42]);
     }
     function click(cur) {
       return track(cur.firstElementChild.animate(
@@ -602,18 +602,16 @@
         { duration: 260, easing: "ease-out" })).finished;
     }
 
-    /* --- исходное состояние: целая таблица, курсоров нет --- */
+    /* исходное состояние: таблица заполнена, расхождение найдено — это же статичный кадр */
     function reset(doneBefore) {
       anims.forEach(function (a) { a.cancel(); });
       anims = [];
-      board.classList.toggle("slow", false);
-      sheet.classList.toggle("off", false);
-      [ai, me].forEach(function (c) { c.classList.toggle("show", false); c.classList.toggle("idle", false); });
-      rows.forEach(function (r) {
-        r.classList.toggle("sel", false);
-        $$("span", r).forEach(function (c) { c.classList.toggle("cell-on", false); c.classList.toggle("typing", false); });
-      });
-      lastCells.forEach(function (c, i) { c.textContent = lastText[i]; });
+      ["slow", "pay", "chat"].forEach(function (c) { board.classList.toggle(c, false); });
+      board.classList.add("bad");
+      me.classList.toggle("show", false);
+      typed.forEach(function (c, i) { c.textContent = texts[i]; c.classList.toggle("typing", false); c.classList.toggle("cell-on", false); });
+      pays.forEach(function (r) { r.classList.toggle("ok-on", false); r.classList.toggle("sel", false); });
+      msgs.forEach(function (m) { m.classList.toggle("hid", false); m.classList.toggle("pop", false); m.classList.toggle("gone", false); });
       list.classList.add("no-anim");
       fails.forEach(function (f, i) {
         f.classList.toggle("run", false);
@@ -627,102 +625,78 @@
       var g = ++gen;
       async function step(ms) { await sleep(ms); if (g !== gen) throw STOP; }
       async function go(promise) { await promise; if (g !== gen) throw STOP; }
+      async function carry(src, c, text) { // взять число у источника и вписать в ячейку
+        await go(move(me, point(src, 0.6, 0.6), 520));
+        await go(click(me));
+        await go(move(me, point(c, 0.55, 0.8), 560));
+        await go(click(me));
+        c.classList.add("cell-on", "typing");
+        await typeInto(c, text, 62, step);
+        await step(160);
+        c.classList.toggle("typing", false);
+        c.classList.toggle("cell-on", false);
+      }
 
       var ACTS = [
-        /* 1. работало медленно */
+        /* 1. учёт руками, в таблице, каждый день */
         async function () {
-          var target = point(cell(rows[0], 1), 0.3, 0.55);
-          place(ai, point(sheet, 0.66, 0.84));
-          ai.classList.add("show");
+          board.classList.toggle("bad", false);
+          typed.forEach(function (c) { c.textContent = ""; });
+          place(me, point(sheet, 0.62, 0.8));
+          me.classList.add("show");
           board.classList.add("slow");
-          await step(350);
-          var start = ai._p;
-          await go(move(ai, lerp(start, target, 0.3), 900, "linear"));
-          await step(380);
-          await go(move(ai, lerp(start, target, 0.62), 950, "linear"));
-          await step(320);
-          await go(move(ai, target, 800, "linear"));
-          await go(click(ai));
-          cell(rows[0], 1).classList.add("cell-on");
-          await step(250);
+          await step(300);
+          await carry(srcs[0], typed[0], texts[0]);
+          await carry(srcs[1], typed[1], texts[1]);
           board.classList.toggle("slow", false);
         },
-        /* 2. удаляло лишнее, а однажды снесло все данные */
+        /* 2. поступления сверяются по выгрузкам */
         async function () {
-          if (!ai._p) place(ai, point(cell(rows[0], 1), 0.3, 0.55));
-          ai.classList.add("show");
-          cell(rows[0], 1).classList.toggle("cell-on", false);
-          await go(move(ai, point(rows[1], 0.34, 0.55), 600));
-          await go(click(ai));
-          rows[1].classList.add("sel");
-          await step(450);
-          var h = rows[1].getBoundingClientRect().height;
-          await go(track(rows[1].animate(
-            [{ height: h + "px", opacity: 1, borderTopWidth: "1px" }, { height: "0px", opacity: 0, borderTopWidth: "0px" }],
-            { duration: 420, easing: EASE, fill: "forwards" })).finished);
-          await step(250);
-          await go(move(ai, point(head, 0.07, 0.6), 550));
-          await go(click(ai));
-          rows.forEach(function (r) { r.classList.add("sel"); });
-          await step(520);
-          rows.forEach(function (r, i) {
-            if (i === 1) return;
-            track(r.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(1.4em)" }],
-              { duration: 300, delay: i * 55, easing: "ease-in", fill: "forwards" }));
-          });
-          track(sheet.animate(
-            [{ transform: "none" }, { transform: "translateX(-5px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-3px)" }, { transform: "none" }],
-            { duration: 380, delay: 300 }));
-          await step(1100);
-        },
-        /* 3. работало, только пока включён его компьютер */
-        async function () {
-          anims.forEach(function (a) { a.cancel(); });
-          anims = [];
-          rows.forEach(function (r) { r.classList.toggle("sel", false); });
-          lastCells.forEach(function (c) { c.textContent = ""; }); // последнюю строку нейросеть не успеет
-          rows.forEach(function (r, i) {
-            track(r.animate([{ opacity: 0, transform: "translateY(.5em)" }, { opacity: 1, transform: "none" }],
-              { duration: 420, delay: i * 60, easing: EASE, fill: "backwards" }));
-          });
-          if (!ai._p) place(ai, point(head, 0.07, 0.6));
-          ai.classList.add("show");
-          await step(450);
-          move(ai, point(lastCells[0], 0.3, 0.55), 2600, "linear").catch(function () {});
-          await step(1250);
-          sheet.classList.add("off");
-          freeze(ai);
-          ai.classList.add("idle");
-          await step(1900);
-        },
-        /* 4. таблицу он всё равно вёл сам */
-        async function () {
-          sheet.classList.toggle("off", false);
-          ai.classList.toggle("show", false);
-          ai.classList.toggle("idle", false);
-          lastCells.forEach(function (c) { c.textContent = ""; });
-          await step(450);
-          place(me, point(sheet, 0.6, 0.5));
+          board.classList.toggle("bad", false);
+          typed[2].textContent = "";
+          if (!me._p) place(me, point(sheet, 0.62, 0.8));
           me.classList.add("show");
-          for (var n = 0; n < lastCells.length; n++) {
-            var c = lastCells[n];
-            await go(move(me, point(c, 0.62, 0.82), n ? 320 : 600));
-            if (!n) await go(click(me));
-            c.classList.add("typing");
-            for (var k = 1; k <= lastText[n].length; k++) {
-              c.textContent = lastText[n].slice(0, k);
-              await step(58);
-            }
-            await step(140);
-            c.classList.toggle("typing", false);
+          await carry(srcs[2], typed[2], texts[2]);
+          await step(250);
+          board.classList.add("bad");
+          await step(900);
+        },
+        /* 3. зарплаты приходится перепроверять лично */
+        async function () {
+          board.classList.add("pay");
+          if (!me._p) place(me, point(sheet, 0.62, 0.8));
+          me.classList.add("show");
+          await step(450);
+          for (var n = 0; n < pays.length; n++) {
+            await go(move(me, point(pays[n], 0.8, 0.6), n ? 380 : 560));
+            pays[n].classList.add("sel");
+            await go(click(me));
+            pays[n].classList.add("ok-on");
+            await step(330);
+            pays[n].classList.toggle("sel", false);
           }
-          await step(300);
+          await step(350);
+        },
+        /* 4. задачи команде уходят в чаты и там теряются */
+        async function () {
+          board.classList.toggle("pay", false);
+          msgs.forEach(function (m, i) { m.classList.toggle("hid", i > 0); });
+          board.classList.add("chat");
+          me.classList.toggle("show", false);
+          await step(900);
+          for (var n = 1; n < msgs.length; n++) {
+            msgs[n].classList.toggle("hid", false);
+            msgs[n].classList.add("pop");
+            await step(620);
+          }
+          msgs[0].classList.add("gone");
+          await step(1100);
         }
       ];
 
       (async function () {
         reset(from);
-        ai._p = me._p = null;
+        me._p = null;
         await step(delay);
         var i = from || 0;
         for (;;) {
@@ -734,15 +708,15 @@
             f.classList.add("done");
             await step(500);
           }
-          /* финал: руководитель уходит, вывод «срабатывает» */
-          me.classList.toggle("show", false);
+          /* финал: вывод «срабатывает», таблица возвращается с найденным расхождением */
+          board.classList.toggle("chat", false);
           await step(500);
           callout.classList.toggle("hit", false);
           void callout.offsetWidth;
           callout.classList.add("hit");
           await step(3200);
           reset(0);
-          ai._p = me._p = null;
+          me._p = null;
           i = 0;
           await step(600);
         }
@@ -760,7 +734,183 @@
     });
   })();
 
-  /* ===== Блок 3: сцена «отмена занятия идёт по цепочке» =====
+  /* ===== Чат-сцены: демо «Спросите у своего бизнеса» (блок 3) и два диалога в примере (блок 4) =====
+     Диалогов несколько, виден один. Части диалога помечены data-d="номер": реплики в чате,
+     карточки с главным, полный ответ. Пункт списка — кнопка: нажали — играет этот диалог.
+     Состояния диалога — классы s-sent → s-w1 → s-w2 → s-ans → s-k1…3; движение — в CSS под .live.
+     Пока посетитель не нажал, диалоги идут по кругу; после нажатия играет выбранный и остаётся. */
+  function chatScene(scene, list, threshold) {
+    if (!scene || !list) return;
+    var items = $$(".it", list), n = items.length;
+    var parts = items.map(function (_, i) { return $$('[data-d="' + i + '"]', scene); });
+    var STATES = ["s-sent", "s-w1", "s-w2", "s-ans", "s-k1", "s-k2", "s-k3"];
+    var cur = 0, auto = true, gen = 0, STOP = {};
+
+    function show(i) {
+      parts.forEach(function (ps, k) { ps.forEach(function (p) { p.classList.toggle("on", k === i); }); });
+    }
+    if (reduce) { // без движения: кнопки переключают готовые диалоги
+      items.forEach(function (it, i) {
+        $("button", it).addEventListener("click", function () {
+          show(i);
+          items.forEach(function (x, k) { x.classList.toggle("done", k === i); });
+        });
+      });
+      return;
+    }
+
+    scene.classList.add("live");
+    var q = parts.map(function (ps) {
+      var el = null;
+      ps.forEach(function (p) { el = el || $(".q-t", p); });
+      var text = el.textContent, on = document.createElement("span"), off = document.createElement("span");
+      off.className = "ty-off";
+      el.textContent = "";
+      el.appendChild(on); el.appendChild(off);
+      on.textContent = text;
+      return { on: on, off: off, text: text };
+    });
+    function has(i, sel) { return parts[i].some(function (p) { return p.matches(sel) || $(sel, p); }); }
+    function state(i, upto) { // включить состояния до upto включительно
+      parts[i].forEach(function (p) {
+        STATES.forEach(function (st, k) { p.classList.toggle(st, k <= upto); });
+      });
+    }
+    function marks(doneBefore) {
+      list.classList.add("no-anim");
+      items.forEach(function (it, k) { it.classList.toggle("run", false); it.classList.toggle("done", k < doneBefore); });
+      void list.offsetWidth;
+      list.classList.toggle("no-anim", false);
+    }
+    state(0, STATES.length - 1); // до первого запуска — итоговый кадр первого диалога
+
+    function run(from, typedQ) {
+      var g = ++gen;
+      async function step(ms) { await sleep(ms); if (g !== gen) throw STOP; }
+      (async function () {
+        var i = from;
+        for (;;) {
+          cur = i;
+          var it = items[i], d = q[i];
+          var lines = 0, chars = 0;
+          parts[i].forEach(function (p) { $$(".ans .ln", p).forEach(function (l) { lines++; chars += l.textContent.length; }); });
+          var w1 = has(i, ".wait.w1"), keys = has(i, ".kc");
+          var tType = typedQ ? d.text.length * 16 : 0;
+          var hold = auto ? Math.min(9500, 2600 + chars * 30) : 0;
+          var total = 450 + tType + 500 + (w1 ? 1300 : 0) + 1200 + (lines * 170 + 500) + (keys ? 1500 : 0);
+          marks(auto ? i : 0);
+          state(i, -1);
+          d.on.textContent = typedQ ? "" : d.text;
+          d.off.textContent = typedQ ? d.text : "";
+          show(i);
+          it.style.setProperty("--dur", (total + hold) + "ms");
+          void it.offsetWidth;
+          it.classList.add("run");
+          await step(450);
+          state(i, 0);
+          if (typedQ) {
+            for (var k = 1; k <= d.text.length; k++) {
+              d.on.textContent = d.text.slice(0, k);
+              d.off.textContent = d.text.slice(k);
+              await step(16);
+            }
+          }
+          await step(500);
+          if (w1) { state(i, 1); await step(1300); }
+          state(i, 2);
+          await step(1200);
+          state(i, 3);
+          await step(lines * 170 + 500);
+          if (keys) {
+            for (var s = 4; s <= 6; s++) { state(i, s); await step(500); }
+          } else {
+            state(i, 6);
+          }
+          if (!auto) { it.classList.add("done"); return; } // выбранный диалог остаётся на экране
+          await step(hold);
+          it.classList.add("done");
+          await step(350);
+          i = (i + 1) % n;
+          typedQ = true;
+        }
+      })().catch(function (e) { if (e !== STOP) throw e; });
+    }
+
+    whenVisible(scene, threshold,
+      function () { if (auto) run(cur, true); },
+      function () { if (auto) gen++; });
+
+    items.forEach(function (it, i) {
+      $("button", it).addEventListener("click", function () {
+        auto = false;
+        run(i, false);
+      });
+    });
+  }
+  /* ===== Блок 3: демо-чат-бот =====
+     Вопросы — кнопки под лентой. Нажали: вопрос уходит в ленту, бот «думает» и отвечает,
+     кнопки на это время скрыты, потом возвращаются те, что ещё не задавали. Когда вопросы
+     кончились, на месте кнопок — призыв. Первый вопрос бот показывает сам, когда чат в кадре. */
+  (function () {
+    var box = $("#ask");
+    if (!box) return;
+    var log = $(".bot-log", box), kb = $(".bot-kb", box), end = $(".bot-end", box), pad = $(".bot-pad", box);
+    var src = $$(".bot-src > div", box), btns = $$("button", kb);
+    var busy = false, asked = 0;
+
+    function add(cls, html) {
+      var d = document.createElement("div");
+      d.className = "bub " + cls + (reduce ? "" : " pop");
+      d.innerHTML = html;
+      log.insertBefore(d, pad);
+      return d;
+    }
+    function focusOn(q) { // вопрос встаёт к верху ленты: ответ читается с начала
+      pad.style.height = "0px";
+      var need = log.clientHeight - (log.scrollHeight - q.offsetTop) - 12;
+      if (need > 0) pad.style.height = need + "px";
+      log.scrollTo({ top: q.offsetTop - 12, behavior: reduce ? "auto" : "smooth" });
+    }
+    async function ask(i) {
+      if (busy || btns[i].hidden) return;
+      busy = true;
+      btns[i].hidden = true;
+      kb.classList.add("off");
+      var q = add("out", btns[i].textContent);
+      focusOn(q);
+      if (!reduce) {
+        await sleep(450);
+        var w = add("in wait", 'Думаю<span class="dots"><i></i><i></i><i></i></span>');
+        await sleep(1300);
+        log.removeChild(w);
+      }
+      add("in ans", src[i].innerHTML);
+      focusOn(q);
+      asked++;
+      if (!reduce) await sleep($$(".ln", src[i]).length * 170 + 500);
+      if (asked === src.length) end.hidden = false; else kb.classList.toggle("off", false);
+      busy = false;
+    }
+
+    if (reduce) {
+      asked = 1; // первый вопрос с ответом уже стоит в разметке
+    } else {
+      $$("[data-static]", log).forEach(function (el) { log.removeChild(el); });
+      btns[0].hidden = false;
+      var auto = true;
+      whenVisible(box, 0.5, function () {
+        if (!auto) return;
+        auto = false;
+        setTimeout(function () { if (!asked && !busy) ask(0); }, 900);
+      }, function () {});
+    }
+    btns.forEach(function (b, i) {
+      b.addEventListener("click", function () { ask(i); });
+    });
+  })();
+  chatScene($("#dlg"), $("#dlgs"), 0.2);
+
+  /* ===== Блок 4б: сцена «отмена занятия идёт по цепочке» =====
      Четыре экрана: учитель жмёт «Отменить занятие» → руководителю приходит запрос, он жмёт
      «Подтвердить» → CRM синхронизируется → на сайте занятие зачёркнуто.
      Классы экрана: .on — дошли до него, .focus — он сейчас главный (на телефоне виден только он),
