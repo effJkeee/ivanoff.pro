@@ -11,10 +11,10 @@
 <meta property="og:description" content="Делаю AI-ассистентов и агентов для владельца: они сами сводят выручку из касс, CRM и банков, показывают, где деньги не дошли, и каждое утро пишут, что сделать сегодня.">
 <meta property="og:image" content="https://ivanoff.pro/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#06070B">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- шрифт логотипа Gugi: грузятся только буквы надписи IVANOFF.PRO -->
 <link href="https://fonts.googleapis.com/css2?family=Gugi&text=IVANOFF.PRO&display=swap" rel="stylesheet">
 
@@ -71,107 +71,252 @@ fbq('track', 'PageView');
 <noscript><div><img src="https://mc.yandex.ru/watch/56199040" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4181969852104021&ev=PageView&noscript=1" /></noscript>
 
-<!-- Стрелка для кнопок: одна на страницу, в кнопках — ссылкой -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-<!-- логотипы соцсетей: одна копия на страницу, в ссылках — через use -->
-<symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></symbol>
-<symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol></svg>
 
-<canvas id="fx" aria-hidden="true"></canvas>
-<div class="glow" aria-hidden="true"></div>
-<div class="prog" aria-hidden="true"><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></symbol>
+ <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+ <symbol id="i-cash" viewBox="0 0 24 24"><path d="M4 10.5h16V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM7.5 10.5V5.5h7v5M8 14.2h1.6M11.2 14.2h1.6M14.4 14.2H16M8 17h8"/></symbol>
+ <symbol id="i-crm" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.1"/><path d="M3.4 19.2c.6-3 2.8-4.6 5.6-4.6s5 1.6 5.6 4.6M16.4 6.6H21M16.4 10.2H21M18 13.8h3"/></symbol>
+ <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.2 9.6 12 4.2l8.8 5.4M5.4 10.4v7.4M9.8 10.4v7.4M14.2 10.4v7.4M18.6 10.4v7.4M3.6 20h16.8"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 19.6c.8-3.4 3.4-5.2 7-5.2s6.2 1.8 7 5.2"/></symbol>
+ <symbol id="i-tg" viewBox="0 0 24 24"><path d="M20.5 4.2 3.6 10.7c-.9.4-.9 1.1-.2 1.3l4.3 1.4 1.7 5.1c.2.6.4.8.8.8s.6-.2.9-.5l2.1-2 4.3 3.2c.8.4 1.4.2 1.6-.7l2.8-13.4c.3-1.2-.4-1.7-1.4-1.3z"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5H7a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5zM14 3.5v4h4M9.5 12h5M9.5 15.5h5"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/></symbol>
+ <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L4 10.5l5.1-1.9zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12a1 1 0 0 0 1 .9h7.2a1 1 0 0 0 1-.9l.9-12M10 11v5M14 11v5"/></symbol>
+ <symbol id="i-ret" viewBox="0 0 24 24"><path d="M9 6.5 4.5 11 9 15.5M4.5 11H15a4.5 4.5 0 0 1 0 9h-3"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></symbol>
+ <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="3.6"/><path d="M10.6 12.9 19 4.5M15.5 8l2.6 2.6M18 5.5l1.8 1.8"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.4 5.5l-2.8 13"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+ <symbol id="i-rub" viewBox="0 0 24 24"><path d="M8.5 20V4.5h4.6a4 4 0 0 1 0 8H6.5M6.5 16h7"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11l6-6 6 6"/></symbol>
+</svg>
 
-<div class="navbar">
- <header class="nav">
-  <a class="logo" href="#" aria-label="ivanoff.pro — в начало страницы">ivanoff<i>.pro</i></a>
-  <div class="right"><a class="soc" href="https://www.instagram.com/its.ivanoff/" target="_blank" rel="noopener" aria-label="Instagram its.ivanoff"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a class="soc" href="https://www.tiktok.com/@its.ivanoff" target="_blank" rel="noopener" aria-label="TikTok its.ivanoff"><svg aria-hidden="true"><use href="#i-tt"/></svg></a><a class="btn btn-s" href="#form">Разобрать мою задачу <span class="ar"><svg><use href="#i-arrow"/></svg></span></a></div>
- </header>
-</div>
+<header class="nav"><div class="nav-in">
+ <a class="logo" href="#" aria-label="ivanoff.pro — в начало страницы">ivanoff<i>.pro</i></a>
+ <div class="nav-r">
+  <a class="soc" href="https://www.instagram.com/its.ivanoff/" target="_blank" rel="noopener" aria-label="Instagram its.ivanoff"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+  <a class="soc" href="https://www.tiktok.com/@its.ivanoff" target="_blank" rel="noopener" aria-label="TikTok its.ivanoff"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
+  <a class="btn btn-s nav-btn" href="#form">Разобрать мою задачу</a>
+ </div>
+</div></header>
+
+<main>
 
 <!-- Блок 1. Первый экран -->
-<section class="hero blk" data-fx="hero"><div class="wrap">
-  <div class="hero-in">
-   <div class="who" data-in><img class="ava" src="img/evgeny.jpg" alt="" width="40" height="40">Евгений · its.ivanoff · AI-ассистенты и агенты для бизнеса</div>
-   <h1 aria-label="Оплатили ChatGPT, а рутина никуда не делась?"><span aria-hidden="true"><span class="w" style="--i:0"><span>Оплатили</span></span> <span class="w" style="--i:1"><span>ChatGPT,</span></span> <span class="w" style="--i:2"><span>а&nbsp;рутина</span></span> <span class="w" style="--i:3"><span>никуда</span></span> <span class="w" style="--i:4"><span>не&nbsp;делась?</span></span></span></h1>
-   <p class="lead" data-in style="--d:520">Делаю AI-ассистентов и агентов для владельца: они сами сводят выручку из касс, CRM и банков, показывают, где деньги не дошли, сравнивают цены поставщиков и каждое утро пишут, что сделать сегодня.</p>
-   <p class="proof" data-in style="--d:640"><span class="pill" data-count="30">+30%</span><span>У сети йога-студий разбор цифр дал +30% к выручке. Потом клиент заказал ассистента и агентов на весь бизнес.</span></p>
-   <div data-in style="--d:760">
-    <a class="btn" href="#form">Разобрать мою задачу <span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
-    <p class="under">Для заявки хватит вашего Telegram. План с ценой и сроком — бесплатно и останется у вас.</p>
-    <a class="pricelink" href="#price">Сколько стоит <span class="dn">↓</span></a>
+<section class="sheet hero" id="hero">
+ <div class="hero-top"><div class="wrap hero-in">
+  <div class="who" data-in><img class="ava" src="img/evgeny.jpg" alt="" width="40" height="40">Евгений · its.ivanoff · AI-ассистенты и агенты для бизнеса</div>
+  <h1 data-split aria-label="Оплатили ChatGPT, а рутина никуда не делась?">Оплатили ChatGPT, а&nbsp;рутина никуда не&nbsp;делась?</h1>
+  <p class="lead" data-in>Делаю AI-ассистентов и агентов для владельца: они сами сводят выручку из касс, CRM и банков, показывают, где деньги не дошли, сравнивают цены поставщиков и каждое утро пишут, что сделать сегодня.</p>
+  <p class="proof" data-in><span class="pill">+30%</span><span>У сети йога-студий разбор цифр дал +30% к выручке. Потом клиент заказал ассистента и агентов на весь бизнес.</span></p>
+  <div class="cta" data-in>
+   <a class="btn" href="#form">Разобрать мою задачу <span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
+   <p class="under">Для заявки хватит вашего Telegram. План с ценой и сроком — бесплатно и останется у вас.</p>
+   <a class="pricelink" href="#price">Сколько стоит <span class="dn">↓</span></a>
+  </div>
+ </div></div>
+
+ <!-- Три обещания: строка загорается, рядом — её схема -->
+ <div class="track promises-track"><div class="stage promises-stage"><div class="wrap">
+  <ul class="promises" id="routine">
+   <li><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>сводит деньги из всех систем</span></li>
+   <li><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>находит, где вы теряете деньги</span></li>
+   <li><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>утром пишет, что сделать сегодня</span></li>
+  </ul>
+  <div class="pviz" aria-hidden="true" data-deco>
+   <!-- 1: три источника сходятся в один итог -->
+   <div class="pv pv1">
+    <div class="src-row">
+     <span class="chip"><svg><use href="#i-cash"/></svg>Касса</span>
+     <span class="chip"><svg><use href="#i-crm"/></svg>CRM</span>
+     <span class="chip"><svg><use href="#i-bank"/></svg>Банк</span>
+    </div>
+    <svg class="wires" viewBox="0 0 300 110" preserveAspectRatio="none"><path pathLength="1" d="M50 0C50 62 150 48 150 110"/><path pathLength="1" d="M150 0V110"/><path pathLength="1" d="M250 0C250 62 150 48 150 110"/></svg>
+    <div class="sum">
+     <div class="sum-r"><i class="bar" style="--w:46%"></i><i class="bar" style="--w:22%"></i></div>
+     <div class="sum-r"><i class="bar" style="--w:58%"></i><i class="bar" style="--w:18%"></i></div>
+     <div class="sum-r"><i class="bar" style="--w:38%"></i><i class="bar" style="--w:24%"></i></div>
+     <div class="sum-t"><i class="bar dark" style="--w:30%"></i><svg class="ok" viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg></div>
+    </div>
+   </div>
+   <!-- 2: среди оплат находится та, что не дошла -->
+   <div class="pv pv2">
+    <div class="pay"><i class="dot"></i><i class="bar" style="--w:44%"></i><i class="bar r" style="--w:18%"></i></div>
+    <div class="pay"><i class="dot"></i><i class="bar" style="--w:56%"></i><i class="bar r" style="--w:14%"></i></div>
+    <div class="pay miss"><i class="dot"></i><i class="bar" style="--w:38%"></i><span class="tag">не дошло</span></div>
+    <div class="pay"><i class="dot"></i><i class="bar" style="--w:50%"></i><i class="bar r" style="--w:20%"></i></div>
+    <div class="pay"><i class="dot"></i><i class="bar" style="--w:42%"></i><i class="bar r" style="--w:16%"></i></div>
+   </div>
+   <!-- 3: утреннее сообщение -->
+   <div class="pv pv3">
+    <div class="time">8:00</div>
+    <div class="msg">
+     <div class="msg-h"><span class="chat-ava"><svg viewBox="0 0 24 24"><path d="M20.5 4.2 3.6 10.7c-.9.4-.9 1.1-.2 1.3l4.3 1.4 1.7 5.1c.2.6.4.8.8.8s.6-.2.9-.5l2.1-2 4.3 3.2c.8.4 1.4.2 1.6-.7l2.8-13.4c.3-1.2-.4-1.7-1.4-1.3z"/></svg></span>Ассистент</div>
+     <div class="todo"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg><i class="bar" style="--w:70%"></i></div>
+     <div class="todo"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg><i class="bar" style="--w:54%"></i></div>
+     <div class="todo"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg><i class="bar" style="--w:62%"></i></div>
+    </div>
    </div>
   </div>
-  <ul class="routine" id="routine">
-     <li class="it done"><svg class="chk" viewBox="0 0 28 28"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span class="tw"><span class="t">сводит деньги из всех систем</span></span></li>
-     <li class="it done"><svg class="chk" viewBox="0 0 28 28"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span class="tw"><span class="t">находит, где вы теряете деньги</span></span></li>
-     <li class="it"><svg class="chk" viewBox="0 0 28 28"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span class="tw"><span class="t">утром пишет, что сделать сегодня</span></span></li>
-    </ul>
-</div></section>
+ </div></div></div>
+</section>
 
 <!-- Блок 2. Где владелец теряет деньги и время -->
-<section class="blk pain" id="pain" data-fx="pain"><div class="wrap">
- <h2 data-split>Где владелец теряет деньги и время</h2>
- <p class="sub" data-rv style="--d:150"><b>Бизнес вырос, а учёт остался в таблице.</b> Деньги приходят из нескольких касс и банков, и свести их можете только вы.</p>
- <div class="why">
-  <p class="why-p" data-rv>С этим ко мне пришла сеть йога-студий с кофейней и магазином:</p>
-
-  
-  
-
-  <ul class="fails" id="fails" data-rv>
-   <li class="fail it done"><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M10 10l8 8M18 10l-8 8" pathLength="100"/></svg><span>учёт доходов и расходов — руками, в таблице, каждый день;</span></li>
-   <li class="fail it done"><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M10 10l8 8M18 10l-8 8" pathLength="100"/></svg><span>у кофейни, студий и магазина свои кассовые программы: что пришло на счёт, сверяют руками по отчётам из каждой;</span></li>
-   <li class="fail it done"><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M10 10l8 8M18 10l-8 8" pathLength="100"/></svg><span>зарплаты приходится перепроверять лично;</span></li>
-   <li class="fail it done"><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M10 10l8 8M18 10l-8 8" pathLength="100"/></svg><span>задачи команде уходят в чаты и там теряются.</span></li>
-  </ul>
-
-  <p class="callout" data-rv><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path class="ck" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>В таблице потерю видно, только когда вы сели сверять. Ассистент сверяет каждый день и сам пишет вам, если деньги не сошлись.</span></p>
+<section class="sheet pain" id="pain">
+ <div class="wrap head">
+  <h2 data-split>Где владелец теряет деньги и время</h2>
+  <p class="sub" data-rv><b>Бизнес вырос, а учёт остался в таблице.</b> Деньги приходят из нескольких касс и банков, и свести их можете только вы.</p>
  </div>
-</div></section>
+ <div class="track pain-track"><div class="stage pain-stage"><div class="wrap">
+  <div class="pain-l">
+   <p class="why-p">С этим ко мне пришла сеть йога-студий с кофейней и магазином:</p>
+   <ul class="fails" id="fails">
+    <li>учёт доходов и расходов — руками, в таблице, каждый день;</li>
+    <li>у кофейни, студий и магазина свои кассовые программы: что пришло на счёт, сверяют руками по отчётам из каждой;</li>
+    <li>зарплаты приходится перепроверять лично;</li>
+    <li>задачи команде уходят в чаты и там теряются.</li>
+   </ul>
+  </div>
+  <div class="pviz kviz" aria-hidden="true" data-deco>
+   <!-- 1: таблица, которую заполняют руками -->
+   <div class="pv k1">
+    <div class="tbl">
+     <div class="tr th"><i></i><i></i><i></i><i></i></div>
+     <div class="tr"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+     <div class="tr"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+     <div class="tr"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+     <div class="tr"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+     <svg class="cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg>
+    </div>
+    <div class="week"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+   </div>
+   <!-- 2: три отчёта и счёт в банке не сходятся -->
+   <div class="pv k2">
+    <div class="reps">
+     <div class="rep"><small>Кофейня</small><i class="bar dark" style="--w:60%"></i></div>
+     <div class="rep"><small>Студии</small><i class="bar dark" style="--w:72%"></i></div>
+     <div class="rep"><small>Магазин</small><i class="bar dark" style="--w:48%"></i></div>
+    </div>
+    <svg class="wires" viewBox="0 0 300 110" preserveAspectRatio="none"><path pathLength="1" d="M50 0C50 62 150 48 150 110"/><path pathLength="1" d="M150 0V110"/><path pathLength="1" d="M250 0C250 62 150 48 150 110"/></svg>
+    <span class="neq">≠</span>
+    <div class="acct"><small>Счёт в банке</small><i class="bar dark" style="--w:52%"></i></div>
+   </div>
+   <!-- 3: зарплаты проверяют по одной -->
+   <div class="pv k3">
+    <div class="sal-h">Зарплаты</div>
+    <div class="sal"><i class="av"></i><i class="bar" style="--w:36%"></i><i class="bar r" style="--w:18%"></i><svg class="cb" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><path pathLength="1" d="M7 12.4l3.2 3.2L17 8.6"/></svg></div>
+    <div class="sal"><i class="av"></i><i class="bar" style="--w:44%"></i><i class="bar r" style="--w:16%"></i><svg class="cb" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><path pathLength="1" d="M7 12.4l3.2 3.2L17 8.6"/></svg></div>
+    <div class="sal"><i class="av"></i><i class="bar" style="--w:30%"></i><i class="bar r" style="--w:20%"></i><svg class="cb" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><path pathLength="1" d="M7 12.4l3.2 3.2L17 8.6"/></svg></div>
+    <div class="sal"><i class="av"></i><i class="bar" style="--w:40%"></i><i class="bar r" style="--w:14%"></i><svg class="cb" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><path pathLength="1" d="M7 12.4l3.2 3.2L17 8.6"/></svg></div>
+    <svg class="lens" viewBox="0 0 48 48"><circle cx="20" cy="20" r="14"/><path d="M30.5 30.5 44 44"/></svg>
+   </div>
+   <!-- 4: задача тонет в чате -->
+   <div class="pv k4">
+    <div class="feed">
+     <div class="fb task"><b>Задача</b><i class="bar" style="--w:70%"></i></div>
+     <div class="fb"><i class="bar" style="--w:80%"></i><i class="bar" style="--w:46%"></i></div>
+     <div class="fb me"><i class="bar" style="--w:60%"></i></div>
+     <div class="fb"><i class="bar" style="--w:72%"></i></div>
+     <div class="fb me"><i class="bar" style="--w:84%"></i><i class="bar" style="--w:40%"></i></div>
+     <div class="fb"><i class="bar" style="--w:56%"></i></div>
+    </div>
+   </div>
+  </div>
+ </div></div></div>
+ <div class="wrap callout-track">
+  <p class="callout" data-lit><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14"/><path d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg><span>В таблице потерю видно, только когда вы сели сверять. Ассистент сверяет каждый день и сам пишет вам, если деньги не сошлись.</span></p>
+ </div>
+</section>
 
-<!-- Блок 3. Спросите у своего бизнеса: демо и возможности -->
-<section class="blk ask-blk" id="ask-blk" data-fx="ask"><div class="wrap">
- <h2 data-split>Спросите у своего бизнеса, где он теряет деньги</h2>
- <p class="sub" data-rv style="--d:150">Ассистент подключён к вашим кассам, банкам и CRM — программе, где вы ведёте клиентов и записи. Вы спрашиваете словами — он отвечает цифрами и говорит, что делать.</p>
-
- 
- 
- <div class="ask" id="ask" data-rv>
+<!-- Блок 3. Спросите у своего бизнеса: как ассистент устроен внутри и демо -->
+<section class="sheet ask" id="ask-blk">
+ <div class="track ask-track">
+  <div class="ask-head"><div class="ask-head-in">
+   <h2 data-split>Спросите у своего бизнеса, где он теряет деньги</h2>
+   <p class="sub" data-rv>Ассистент подключён к вашим кассам, банкам и CRM — программе, где вы ведёте клиентов и записи. Вы спрашиваете словами — он отвечает цифрами и говорит, что делать.</p>
+  </div></div>
+  <div class="stage ask-stage">
+   <div class="scene3d">
+    <div class="stack" id="stack">
+     <div class="stack-spin">
+     <div class="layer l-src" aria-hidden="true" data-deco>
+      <div class="tile"><svg><use href="#i-cash"/></svg><b>Касса</b><i class="bar" style="--w:34%"></i></div>
+      <div class="tile"><svg><use href="#i-crm"/></svg><b>CRM</b><i class="bar" style="--w:26%"></i></div>
+      <div class="tile"><svg><use href="#i-bank"/></svg><b>Банк</b><i class="bar" style="--w:30%"></i></div>
+      <i class="pin"></i>
+     </div>
+     <div class="layer l-match" aria-hidden="true" data-deco>
+      <div class="mr"><i class="bar dark"></i><u></u><i class="bar dark"></i></div>
+      <div class="mr"><i class="bar dark"></i><u></u><i class="bar dark"></i></div>
+      <div class="mr bad"><i class="bar dark"></i><u></u><em>≠</em><i class="bar dark"></i></div>
+      <div class="mr"><i class="bar dark"></i><u></u><i class="bar dark"></i></div>
+      <div class="mr"><i class="bar dark"></i><u></u><i class="bar dark"></i></div>
+      <i class="pin"></i>
+     </div>
+     <div class="layer l-check" aria-hidden="true" data-deco>
+      <div class="cks">
+       <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path pathLength="1" d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path pathLength="1" d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path pathLength="1" d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path pathLength="1" d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path pathLength="1" d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path pathLength="1" d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path pathLength="1" d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path pathLength="1" d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg>
+      </div>
+      <i class="pin"></i>
+     </div>
+     <div class="layer l-chat">
+       <div class="ask" id="ask">
   <div class="tgc bot">
    <div class="tgc-h"><span class="tgi"><svg viewBox="0 0 24 24"><path d="M20.5 4.2 3.6 10.7c-.9.4-.9 1.1-.2 1.3l4.3 1.4 1.7 5.1c.2.6.4.8.8.8s.6-.2.9-.5l2.1-2 4.3 3.2c.8.4 1.4.2 1.6-.7l2.8-13.4c.3-1.2-.4-1.7-1.4-1.3z"/></svg></span><div><b>Ассистент</b><small>бот</small></div></div>
    <div class="bot-log" tabindex="0" aria-live="polite">
     <div class="bub in">Я подключён к вашим кассам, банкам и CRM. Выберите вопрос — отвечу цифрами.</div>
     <div class="bub out" data-static>Где я теряю деньги?</div>
     <div class="bub in ans" data-static><span class="ln" style="--n:0">За ноябрь нашёл три места:</span><span class="ln" style="--n:1">— 14 оплат картой не дошли с терминала: <b>23&nbsp;800&nbsp;₽</b>;</span><span class="ln" style="--n:2">— аренда кофемашины списалась дважды: <b>9&nbsp;000&nbsp;₽</b>;</span><span class="ln" style="--n:3">— поставщик молока поднял цену на 12%.</span><span class="ln" style="--n:4">Письмо в банк и заявку на возврат второго платежа я подготовил. Отправить их можете вы или бухгалтер — поставить задачу?</span></div>
+    <div class="bot-kb"><button type="button" data-i="0" hidden>Где я теряю деньги?</button><button type="button" data-i="1">Найди поставщика дешевле</button><button type="button" data-i="2">Хватит ли денег до конца месяца?</button><button type="button" data-i="3">Что будет, если поднять цены на 10%?</button><button type="button" data-i="4">Кто из клиентов перестал приходить?</button><button type="button" data-i="5">Какая реклама окупается?</button></div>
+    <div class="bot-end" hidden><span>Так же ассистент ответит на ваших цифрах.</span><a class="btn btn-s" href="#form">Разобрать мою задачу <span class="ar"><svg><use href="#i-arrow"/></svg></span></a></div>
     <i class="bot-pad"></i>
    </div>
-   <div class="bot-kb"><button type="button" data-i="0" hidden>Где я теряю деньги?</button><button type="button" data-i="1">Найди поставщика дешевле</button><button type="button" data-i="2">Хватит ли денег до конца месяца?</button><button type="button" data-i="3">Что будет, если поднять цены на 10%?</button><button type="button" data-i="4">Кто из клиентов перестал приходить?</button><button type="button" data-i="5">Какая реклама окупается?</button></div>
-   <div class="bot-end" hidden><span>Так же ассистент ответит на ваших цифрах.</span><a class="btn btn-s" href="#form">Разобрать мою задачу <span class="ar"><svg><use href="#i-arrow"/></svg></span></a></div>
    <div class="bot-src" hidden><div><span class="ln" style="--n:0">За ноябрь нашёл три места:</span><span class="ln" style="--n:1">— 14 оплат картой не дошли с терминала: <b>23&nbsp;800&nbsp;₽</b>;</span><span class="ln" style="--n:2">— аренда кофемашины списалась дважды: <b>9&nbsp;000&nbsp;₽</b>;</span><span class="ln" style="--n:3">— поставщик молока поднял цену на 12%.</span><span class="ln" style="--n:4">Письмо в банк и заявку на возврат второго платежа я подготовил. Отправить их можете вы или бухгалтер — поставить задачу?</span></div><div><span class="ln" style="--n:0">Сравнил ваши закупки за три месяца с ценами пяти поставщиков.</span><span class="ln" style="--n:1">— Молоко: есть на 9% дешевле, это <b>6&nbsp;300&nbsp;₽ в месяц</b>.</span><span class="ln" style="--n:2">— Стаканы: ваша цена уже лучшая.</span><span class="ln" style="--n:3">— Кофе: ваш поставщик даёт скидку 5% от 40&nbsp;кг, а вы берёте 36. Берите 40 — выйдет дешевле.</span><span class="ln" style="--n:4">Подготовить письмо поставщику молока с этими цифрами?</span></div><div><span class="ln" style="--n:0">К 28-му не хватит <b>38&nbsp;000&nbsp;₽</b>.</span><span class="ln" style="--n:1">— На счетах и в кассах: 212&nbsp;000&nbsp;₽.</span><span class="ln" style="--n:2">— К оплате: 340&nbsp;000&nbsp;₽ — аренда, зарплаты, две закупки.</span><span class="ln" style="--n:3">— Ожидаю выручки: 90&nbsp;000&nbsp;₽.</span><span class="ln" style="--n:4">Закупку на 45&nbsp;000&nbsp;₽ можно перенести на 3-е: поставщик даёт отсрочку.</span></div><div><span class="ln" style="--n:0">Посчитал на ваших продажах за полгода.</span><span class="ln" style="--n:1">— Кофе: в марте вы подняли цену на 8%, и продажи не упали. Ещё 10% дадут около <b>31&nbsp;000&nbsp;₽ в месяц</b>.</span><span class="ln" style="--n:2">— Выпечка: после подорожания в июне продажи упали на 15%.</span><span class="ln" style="--n:3">Поднимать стоит только кофе. Это оценка по прошлым месяцам, а не гарантия.</span></div><div><span class="ln" style="--n:0">27 человек приходили каждую неделю, а в ноябре не пришли ни разу. Вместе они оставляли <b>172&nbsp;800&nbsp;₽ в месяц</b>.</span><span class="ln" style="--n:1">Я подготовил им сообщения. Покажу тексты и отправлю после вашего «да».</span></div><div><span class="ln" style="--n:0">В ноябре на рекламу ушло 60&nbsp;000&nbsp;₽.</span><span class="ln" style="--n:1">— Instagram: 22&nbsp;000&nbsp;₽ → 31 клиент, оплатили <b>148&nbsp;000&nbsp;₽</b>.</span><span class="ln" style="--n:2">— Реклама на картах города: 8&nbsp;000&nbsp;₽ → 12 клиентов, 54&nbsp;000&nbsp;₽.</span><span class="ln" style="--n:3">— Блогер: 30&nbsp;000&nbsp;₽ → 2 клиента, 9&nbsp;000&nbsp;₽.</span><span class="ln" style="--n:4">Бюджет блогера стоит перенести в Instagram.</span></div></div>
   </div>
  </div>
- <p class="cap" data-rv>Пример на выдуманных данных: так ассистент будет отвечать вам, когда я подключу его к вашим программам.</p>
+      <i class="pin"></i>
+     </div>
+     <i class="bead" aria-hidden="true"></i>
+     </div>
+    </div>
+   </div>
+   <!-- подписи слоёв: новые слова в сцене, в тексте лендинга их нет -->
+   <ol class="notes" aria-hidden="true" data-deco>
+    <li><i>1</i><div><b>Источники</b><small>ваши кассы, банки и CRM</small></div></li>
+    <li><i>2</i><div><b>Сверка</b><small>что пришло и что должно было</small></div></li>
+    <li><i>3</i><div><b>Проверки</b><small>перед каждым ответом</small></div></li>
+    <li><i>4</i><div><b>Ответ</b><small>цифрами и что делать</small></div></li>
+   </ol>
+   <p class="cap">Пример на выдуманных данных: так ассистент будет отвечать вам, когда я подключу его к вашим программам.</p>
+  </div>
+ </div>
+</section>
 
- </div></section>
-
-<section class="blk caps-blk" data-fx="caps"><div class="wrap">
+<section class="sheet caps-blk alt pad"><div class="wrap">
  <div class="caps">
   <h3 data-rv>Что ассистент будет делать у вас</h3>
   <div class="caps-g">
-   <div class="cap-c" data-rv><h4>Где перестанете терять</h4><ul>
+   <div class="cap-c"><div class="mini m-leak" aria-hidden="true" data-deco><div class="mini-in"><span class="nd" style="left:1.4em;top:3.05em" data-a="pop@0"><svg class="ico"><use href="#i-cash"/></svg></span><span class="nd" style="left:20em;top:3.05em" data-a="pop@.1"><svg class="ico"><use href="#i-bank"/></svg></span><i class="pp" style="left:5.5em;top:4.6em;width:5.9em" data-a="grow@.25"></i><i class="pp" style="left:13.6em;top:4.6em;width:5.9em" data-a="grow@.5"></i><i class="dr" style="left:11.95em;top:5.9em" data-a="down@0.65 out@1.4"></i><i class="dr s2" style="left:12.1em;top:7.6em" data-a="down@0.8 out@1.45"></i><i class="dr s3" style="left:12.22em;top:9.1em" data-a="down@0.95 out@1.5"></i><i class="pt" style="left:10.9em;top:4.25em" data-a="pop@1.3"></i><i class="pp bl" style="left:5.5em;top:4.6em;width:14em" data-a="grow@1.55" data-d=".5"></i><svg class="okb" viewBox="0 0 28 28" style="left:22.6em;top:2.1em" data-a="pop@2.05"><circle cx="14" cy="14" r="14"/><path d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg></div></div><h4>Где перестанете терять</h4><ul>
    <li><b>Найдёт утечки:</b> оплаты, которые не дошли, двойные платежи, поставщика, который тихо поднял цену, кассу, которая не сошлась.</li>
    <li><b>Сравнит цены поставщиков</b> и подготовит цифры, с которыми можно торговаться с вашим.</li>
    <li><b>Покажет, какая реклама приводит платящих клиентов,</b> а какая съедает бюджет.</li>
    <li><b>Заранее предупредит, что денег не хватит</b> на аренду и зарплаты, — пока это можно исправить.</li>
    </ul></div>
-   <div class="cap-c" data-rv style="--d:80"><h4>Где можно заработать больше</h4><ul>
+   <div class="cap-c"><div class="mini m-grow" aria-hidden="true" data-deco><div class="mini-in"><i class="vb" style="left:3.2em;height:3em" data-a="rise@0"></i><i class="vb" style="left:7.2em;height:4.2em" data-a="rise@.1"></i><i class="vb" style="left:11.2em;height:3.4em" data-a="rise@.2"></i><i class="vb" style="left:15.2em;height:4.6em" data-a="rise@.3 blue@.9"></i><i class="vb" style="left:19.2em;height:3.8em" data-a="rise@.4"></i><i class="vb add" style="left:15.2em;height:3em;bottom:5.4em" data-a="rise@1.25"></i><span class="okb up" style="left:15.55em;top:.35em" data-a="pop@1.75"><svg class="ico"><use href="#i-up"/></svg></span></div></div><h4>Где можно заработать больше</h4><ul>
    <li><b>Скажет, что убрать из продажи и когда делать акцию</b> — по вашим чекам, а не по ощущениям.</li>
    <li><b>Посчитает «что если»:</b> поднять цену, закрыть вечернюю смену — на ваших цифрах за прошлые месяцы.</li>
    <li><b>Найдёт клиентов, которые перестали приходить,</b> и подготовит им сообщения. Отправит после вашего «да».</li>
    <li><b>Раз в неделю напишет, что изменилось у конкурентов</b> в ценах и акциях.</li>
    <li><b>Разберёт отзывы:</b> на что жалуются чаще всего, что хвалят, где вы не ответили.</li>
    </ul></div>
-   <div class="cap-c" data-rv style="--d:160"><h4>Что снимет с вас</h4><ul>
+   <div class="cap-c"><div class="mini m-off" aria-hidden="true" data-deco><div class="mini-in"><span class="nd rnd" style="left:1.2em;top:3.95em" data-a="pop@0"><svg class="ico"><use href="#i-user"/></svg></span><span class="nd rnd ac" style="left:20.2em;top:3.95em" data-a="pop@.15"><svg class="ico f"><use href="#i-tg"/></svg></span><span class="tk" style="top:1.5em" data-a="up@.2 p@.7"><i class="dot"></i><i class="bar" style="--w:62%"></i></span><span class="tk" style="top:4.6em" data-a="up@.3 p@1.1"><i class="dot"></i><i class="bar" style="--w:48%"></i></span><span class="tk" style="top:7.7em" data-a="up@.4 p@1.5"><i class="dot"></i><i class="bar" style="--w:56%"></i></span></div></div><h4>Что снимет с вас</h4><ul>
    <li><b>Учёт:</b> выручка сама приходит из касс и банков, расход записывается голосом или фотографией чека.</li>
    <li><b>Задачи команде:</b> ставите голосом из Telegram, ассистент напоминает сам.</li>
    <li><b>Вопросы сотрудников:</b> как оформить возврат, что делать, если касса не сошлась, — ассистент ответит по вашим правилам.</li>
@@ -183,14 +328,15 @@ fbq('track', 'PageView');
 </div></section>
 
 <!-- Блок 4. Пример: ассистент у клиента -->
-<section class="blk case" id="case" data-fx="agents"><div class="wrap">
+<section class="sheet case pad blend-a2w" id="case"><div class="wrap">
  <span class="tag" data-rv>Пример</span>
  <h2 data-split>Сеть йога-студий с кофейней и магазином: деньги и задачи в одном ассистенте</h2>
  <p class="sub" data-rv style="--d:150">Две студии, кофейня, магазин, аренда комнат и курсы. У владельца сводка приходит каждое утро в Telegram. А вы такую сводку собираете руками.</p>
 
  
- <p class="cap dlg-cap" data-rv>Так ассистент отвечает владельцу. Данные в примере условные.</p>
- <div class="scene wh chatscene dlg" id="dlg" data-rv>
+ <div class="dlg-track"><div class="dlg-pin">
+ <p class="cap dlg-cap">Так ассистент отвечает владельцу. Данные в примере условные.</p>
+ <div class="scene wh chatscene dlg" id="dlg">
   <ol class="qs tabs" id="dlgs">
    <li class="it done"><button type="button"><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>По скрину учёта сотрудника нашёл ошибку в зарплате</span></button></li>
    <li class="it"><button type="button"><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>Нашёл в чеках кофейни, на чём можно заработать больше</span></button></li>
@@ -217,14 +363,15 @@ fbq('track', 'PageView');
    </div>
   </div>
  </div>
+ </div></div>
 
  <div class="ba">
-  <div class="ba-c was" data-rv><h3>Было</h3><ul>
+  <div class="ba-c was"><h3>Было</h3><ul>
    <li>каждый вечер выручку из трёх касс и трёх банков сводили в таблицу руками;</li>
    <li>зарплаты приходилось перепроверять лично;</li>
    <li>о задачах спрашивали в чатах: «а это сделали?».</li>
   </ul></div>
-  <div class="ba-c now" data-rv style="--d:120"><h3>Стало</h3><ul>
+  <div class="ba-c now"><h3>Стало</h3><ul>
    <li>утром в Telegram приходит одна сводка;</li>
    <li>ассистент сам пишет, где деньги не сошлись;</li>
    <li>у каждой задачи есть ответственный, срок и напоминание.</li>
@@ -232,26 +379,39 @@ fbq('track', 'PageView');
  </div>
 
  <div class="nums">
-  <div class="n" data-rv><b data-count>6</b> <span>мест, откуда приходят деньги, сведены в один учёт: 3 системы продаж и 3 банка</span></div>
-  <div class="n" data-rv style="--d:90"><b data-count>27</b> <span>видов расхождений ассистент находит и пишет о них сам</span></div>
-  <div class="n" data-rv style="--d:180"><b data-count>8</b> <span>проверок идут по расписанию: кассы, выплаты, платежи</span></div>
-  <div class="n" data-rv style="--d:270"><b>10&nbsp;дней</b> <span>от начала работы до запуска</span></div>
+  <div class="n"><b data-count>6</b> <span>мест, откуда приходят деньги, сведены в один учёт: 3 системы продаж и 3 банка</span></div>
+  <div class="n"><b data-count>27</b> <span>видов расхождений ассистент находит и пишет о них сам</span></div>
+  <div class="n"><b data-count>8</b> <span>проверок идут по расписанию: кассы, выплаты, платежи</span></div>
+  <div class="n"><b>10&nbsp;дней</b> <span>от начала работы до запуска</span></div>
  </div>
 
- <div class="two trust">
-  <div class="txt">
-   <h3 data-rv>Почему этому AI можно доверить деньги</h3>
-   <p data-rv>До меня этому клиенту подключили нейросеть к таблице, и она сама нажимала кнопки в его программах. Однажды она должна была удалить одну пробную запись, а стёрла всё расписание.</p>
-   <p data-rv><b>Поэтому у меня нейросеть только читает и объясняет, а считает и записывает обычная программа — она не ошибается в арифметике.</b></p>
+ <div class="trust-track"><div class="trust"><div class="trust-l">
+   <h3>Почему этому AI можно доверить деньги</h3>
+   <div class="tcap"><div class="story">
+   <p class="ci">До меня этому клиенту подключили нейросеть к таблице, и она сама нажимала кнопки в его программах. Однажды она должна была удалить одну пробную запись, а стёрла всё расписание.</p>
+   <p class="ci"><b>Поэтому у меня нейросеть только читает и объясняет, а считает и записывает обычная программа — она не ошибается в арифметике.</b></p>
   </div>
-  <div class="plist" data-rv>
-   <div class="pl"><b>Числа считает программа, а не нейросеть.</b> Если данных нет, ассистент так и пишет, а не выдумывает.</div>
-   <div class="pl"><b>Деньги ассистент не двигает.</b> Он готовит письмо, задачу или запись, а отправляете и подтверждаете вы.</div>
-   <div class="pl"><b>Изменить записанное можно только кнопкой «Сделать».</b> Перед этим вы видите, что было и что станет.</div>
-   <div class="pl"><b>Удалить ничего нельзя</b> — ни сотруднику, ни нейросети. Запись уходит в корзину, и её можно вернуть.</div>
-   <div class="pl"><b>Каждый видит только своё.</b> Оборот и зарплаты видите вы; сотрудник видит свои задачи, расходы и кассу.</div>
+  <div class="plist">
+   <div class="pl ci"><b>Числа считает программа, а не нейросеть.</b> Если данных нет, ассистент так и пишет, а не выдумывает.</div>
+   <div class="pl ci"><b>Деньги ассистент не двигает.</b> Он готовит письмо, задачу или запись, а отправляете и подтверждаете вы.</div>
+   <div class="pl ci"><b>Изменить записанное можно только кнопкой «Сделать».</b> Перед этим вы видите, что было и что станет.</div>
+   <div class="pl ci"><b>Удалить ничего нельзя</b> — ни сотруднику, ни нейросети. Запись уходит в корзину, и её можно вернуть.</div>
+   <div class="pl ci"><b>Каждый видит только своё.</b> Оборот и зарплаты видите вы; сотрудник видит свои задачи, расходы и кассу.</div>
+  </div></div>
   </div>
- </div>
+  <div class="tviz" aria-hidden="true" data-deco><div class="tv-in">
+   <svg class="tv-l" viewBox="0 0 300 260"><path class="l-bad" pathLength="1" d="M200 52H100"/><path class="l-no" pathLength="1" d="M200 52H100"/><path class="l-in" pathLength="1" d="M40 90v35q0 10 10 10h55"/><path class="l-read" pathLength="1" d="M195 135h55q10 0 10-10V90"/><path class="l-ans" pathLength="1" d="M142 165v30"/><path class="l-do" pathLength="1" d="M158 195v-30"/><path class="l-bin" pathLength="1" d="M105 155H80q-10 0-10 10v30"/><path class="l-staff" pathLength="1" d="M195 155h25q10 0 10 10v30"/></svg>
+   <div class="tn t-data" style="left:1em;top:1.5em;width:9em;height:7.5em"><small>Ваши данные</small><i class="bar dark" style="--w:86%"></i><i class="bar dark" style="--w:62%"></i><i class="bar dark" style="--w:76%"></i></div>
+   <div class="tn t-nn" style="left:20em;top:1.5em;width:9em;height:7.5em"><svg class="ico"><use href="#i-spark"/></svg><b>Нейросеть</b><small class="t-sub">читает и объясняет</small></div>
+   <div class="tn t-prog" style="left:10.5em;top:10.5em;width:9em;height:6em"><b>Программа</b><small>считает и записывает</small></div>
+   <div class="tn t-you" style="left:10.5em;top:19.5em;width:9em;height:5.5em"><span class="t-h"><svg class="ico"><use href="#i-user"/></svg><b>Вы</b></span><em class="t-btn">Сделать</em></div>
+   <div class="tn t-bin" style="left:1em;top:19.5em;width:9em;height:5.5em"><span class="t-h"><svg class="ico"><use href="#i-trash"/></svg><b>Корзина</b></span><span class="t-ret"><svg class="ico"><use href="#i-ret"/></svg><i class="bar" style="--w:50%"></i></span></div>
+   <div class="tn t-staff" style="left:20em;top:19.5em;width:9em;height:5.5em"><span class="t-h"><svg class="ico"><use href="#i-user"/></svg><b>Сотрудник</b></span><span class="t-bars"><i class="bar dark"></i><i class="bar hid"></i><i class="bar hid"></i></span></div>
+   <i class="t-stop" style="left:15em;top:5.2em"></i>
+   <span class="t-sum">∑<i class="bar"></i></span>
+   <span class="t-draft"><svg class="ico"><use href="#i-doc"/></svg></span>
+  </div></div>
+ </div></div>
 
  <h3 class="sub-h" data-rv>Что получил владелец</h3>
  <div class="accs three" data-rv>
@@ -281,40 +441,42 @@ fbq('track', 'PageView');
   </div>
   </div>
 
- <div class="agents" data-rv>
+ <div class="agents">
   <p><b>Восемь проверок идут сами, по расписанию.</b> Их называют агентами: каждый собирает данные, пишет вывод и присылает его вам в Telegram.</p>
-  <ul class="ags"><li>Финансы за месяц</li><li>Зарплаты сотрудников</li><li>Кассы</li><li>Продажи кофейни и магазина</li><li>Что оплатить и когда</li><li>Регулярные платежи</li><li>Оплаты картой</li><li>Связь с кассами и банками</li></ul>
+  <div class="ags-row"><svg class="clk" viewBox="0 0 120 120" aria-hidden="true" data-deco><circle class="clk-f" cx="60" cy="60" r="56"/><circle class="clk-t" cx="60.0" cy="17.0" r="4.5"/><circle class="clk-t" cx="90.4" cy="29.6" r="4.5"/><circle class="clk-t" cx="103.0" cy="60.0" r="4.5"/><circle class="clk-t" cx="90.4" cy="90.4" r="4.5"/><circle class="clk-t" cx="60.0" cy="103.0" r="4.5"/><circle class="clk-t" cx="29.6" cy="90.4" r="4.5"/><circle class="clk-t" cx="17.0" cy="60.0" r="4.5"/><circle class="clk-t" cx="29.6" cy="29.6" r="4.5"/><line class="clk-h" x1="60" y1="60" x2="60" y2="27"/><circle class="clk-c" cx="60" cy="60" r="5"/></svg><ul class="ags"><li>Финансы за месяц</li><li>Зарплаты сотрудников</li><li>Кассы</li><li>Продажи кофейни и магазина</li><li>Что оплатить и когда</li><li>Регулярные платежи</li><li>Оплаты картой</li><li>Связь с кассами и банками</li></ul></div>
   <p>Новую проверку можно описать ассистенту словами — он соберёт её сам.</p>
  </div>
 
- <div class="afterCase" data-rv><span class="q">Хотите так же у себя?</span><a class="btn" href="#form">Разобрать мою задачу <span class="ar"><svg><use href="#i-arrow"/></svg></span></a></div>
+ <div class="end-track">
+  <div class="afterCase"><span class="q">Хотите так же у себя?</span><a class="btn" href="#form">Разобрать мою задачу <span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
+  <div class="side" id="bot"><div class="wrap">
+   <h2>Дополнение к системе: бот, в котором команда сама меняет расписание</h2>
+   <p class="sub">Кейс того же клиента. Учителя сами меняют расписание в Telegram, руководитель подтверждает одной кнопкой, сайт обновляется сам.</p>
+   <div class="scene flow" id="flow">
+    <ol class="chain" id="chain">
+   <li class="it done"><div class="mini sm" aria-hidden="true" data-deco><div class="mini-in"><span class="rw" style="top:1.1em" data-a="up@0"><i class="bar" style="--w:42%"></i><i class="bar r" style="--w:16%"></i></span><span class="rw x" style="top:4.1em" data-a="up@.1 p@.5"><i class="bar" style="--w:50%"></i><svg class="ico"><use href="#i-x"/></svg></span></div></div><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>Учитель отменяет занятие в боте</span></li>
+   <li class="it done"><div class="mini sm" aria-hidden="true" data-deco><div class="mini-in"><span class="mb" data-a="up@0"><i class="bar" style="--w:66%"></i><span class="bts"><b class="yes" data-a="p@.5">Подтвердить</b><b>Отклонить</b></span></span></div></div><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>руководитель жмёт «Подтвердить»</span></li>
+   <li class="it done"><div class="mini sm" aria-hidden="true" data-deco><div class="mini-in"><span class="rw t" style="top:0.75em" data-a="up@0"><i class="bar" style="--w:40%"></i><i class="bar r" style="--w:14%"></i></span><span class="rw t u" style="top:2.85em" data-a="up@.08 p@.5"><i class="bar" style="--w:52%"></i><svg class="ico"><use href="#i-check"/></svg></span><span class="rw t" style="top:4.95em" data-a="up@.16"><i class="bar" style="--w:34%"></i><i class="bar r" style="--w:18%"></i></span></div></div><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>CRM обновлена</span></li>
+   <li class="it done"><div class="mini sm" aria-hidden="true" data-deco><div class="mini-in"><span class="brw" data-a="up@0"><span class="brw-h"><i></i><i></i><i></i></span><span class="brw-b"><span class="rwi"><i class="bar" style="--w:44%"></i><i class="bar r" style="--w:16%"></i></span><span class="rwi u" data-a="p@.5"><i class="bar" style="--w:54%"></i><svg class="ico"><use href="#i-check"/></svg></span><span class="rwi"><i class="bar" style="--w:36%"></i><i class="bar r" style="--w:14%"></i></span></span></span></div></div><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>сайт обновлён</span></li>
+  </ol>
+   </div>
+  </div></div>
+ </div>
+ </div>
 </div></section>
 
 <!-- Блок 4б. Дополнение к системе: бот для расписания -->
-<section class="blk case2" id="bot" data-fx="bot"><div class="wrap">
- <h2 data-split>Дополнение к системе: бот, в котором команда сама меняет расписание</h2>
- <p class="sub" data-rv style="--d:150">Кейс того же клиента. Учителя сами меняют расписание в Telegram, руководитель подтверждает одной кнопкой, сайт обновляется сам.</p>
-
- 
- <div class="scene flow" id="flow" data-rv>
-  
-  <ol class="chain" id="chain">
-   <li class="it done"><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>Учитель отменяет занятие в боте</span></li>
-   <li class="it done"><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>руководитель жмёт «Подтвердить»</span></li>
-   <li class="it done"><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>CRM обновлена</span></li>
-   <li class="it done"><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>сайт обновлён</span></li>
-  </ol>
- </div>
+<section class="sheet case2 alt pad"><div class="wrap">
 
  <div class="nums sm">
-  <div class="n" data-rv><b data-count>+30%</b> <span>к выручке — после разбора цифр, когда студии внедрили часть выводов</span></div>
-  <div class="n" data-rv style="--d:90"><b data-count>−40%</b> <span>отмен учениками</span></div>
-  <div class="n" data-rv style="--d:180"><b data-count>−50%</b> <span>отмен со стороны учителей</span></div>
-  <div class="n" data-rv style="--d:270"><b>Неделя</b> <span>от задачи до работающего бота</span></div>
+  <div class="n"><b data-count>+30%</b> <span>к выручке — после разбора цифр, когда студии внедрили часть выводов</span></div>
+  <div class="n"><b data-count>−40%</b> <span>отмен учениками</span></div>
+  <div class="n"><b data-count>−50%</b> <span>отмен со стороны учителей</span></div>
+  <div class="n"><b>Неделя</b> <span>от задачи до работающего бота</span></div>
  </div>
 
  <!-- Настоящие экраны бота: скриншоты Евгения от 23.11.2026. Клик открывает экран крупно -->
- <div class="shots-wrap" data-rv>
+ <div class="shots-wrap">
   <div class="shots" id="shots">
   <figure class="shot shot-tg"><button type="button" class="shot-b" aria-label="Открыть крупно: запрос руководителю в Telegram"><span class="tgf"><span class="tgf-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="tgf-n"><b>Studio Bot</b><small>bot</small></span><i class="tgf-av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg></i></span><span class="tgf-c"><img src="img/shot-telegram.jpg" alt="Сообщения бота руководителю в Telegram: новый учитель и новое занятие, под каждым кнопка" width="640" height="698" loading="lazy"></span><span class="tgf-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L10.3 17a1.7 1.7 0 0 1-2.4-2.4L15 7.5"/></svg><i>Message</i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></span></button><figcaption>Запрос приходит руководителю сообщением в Telegram</figcaption></figure>
   <figure class="shot"><button type="button" class="shot-b" aria-label="Открыть крупно: все запросы — в одном списке"><img src="img/shot-inbox.jpg" alt="Список запросов: отмены, новые занятия, новый учитель, изменения на сайте" width="640" height="1260" loading="lazy"></button><figcaption>Все запросы — в одном списке</figcaption></figure>
@@ -337,7 +499,7 @@ fbq('track', 'PageView');
  </div>
  <dialog class="zoom" id="zoom" aria-label="Экран бота крупно"><button class="modal-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img alt=""></dialog>
 
- <div class="accs" data-rv>
+ <div class="accs stages" data-rv>
   <div class="acc flat"><h3>Этап 1. Бот для расписания</h3>
    <div class="accb txt"><ul>
     <li><b>Учителя не могли менять расписание сами:</b> полный доступ к CRM им не дашь. Занятия отменялись каждый день, и каждую отмену приходилось руками переносить на сайт и в соцсети. Поэтому само расписание меняли не чаще раза в месяц.</li>
@@ -359,7 +521,7 @@ fbq('track', 'PageView');
 </div></section>
 
 <!-- Что будет после заявки -->
-<section class="blk steps-blk" data-fx="plan"><div class="wrap">
+<section class="sheet steps-blk pad blend-a2w"><div class="wrap">
  <h2 data-split>Что будет после заявки</h2>
  <div class="after">
 
@@ -367,66 +529,77 @@ fbq('track', 'PageView');
   
 
   <ol class="steps" id="steps">
-   <li class="st"><span class="num">1</span><div><b>Вы оставляете Telegram.</b> <span>Я пишу лично в течение дня.</span></div></li>
-   <li class="st"><span class="num">2</span><div><b>Разбор задачи</b> <span>— созвон на 20–30 минут или переписка, как удобнее. Спрашиваю про ваш процесс и ничего не презентую.</span></div></li>
-   <li class="st"><span class="num">3</span><div><b>В тот же день — письменный план:</b> <span>что делаем, как, за какой срок и сколько стоит. Не подойдёт — скажете «нет», уговаривать не буду.</span></div></li>
-   <li class="st"><span class="num">4</span><div><b>Если решаете делать,</b> <span>работаю по плану, этап за этапом.</span></div></li>
-   <li class="st"><span class="num">5</span><div><b>Запускаю</b> <span>и отдаю инструкцию.</span></div></li>
+   <li class="st"><span class="num">1</span><div><b>Вы оставляете Telegram.</b> <span>Я пишу лично в течение дня.</span></div><i class="st-v v1" aria-hidden="true" data-deco><span class="v-f">@ник</span><svg class="ico f v-pl"><use href="#i-tg"/></svg><span class="v-m"><img src="img/evgeny.jpg" alt="" width="40" height="40" loading="lazy"><span><i class="bar dark" style="--w:7em"></i><i class="bar" style="--w:4.6em"></i></span></span></i></li>
+   <li class="st"><span class="num">2</span><div><b>Разбор задачи</b> <span>— созвон на 20–30 минут или переписка, как удобнее. Спрашиваю про ваш процесс и ничего не презентую.</span></div><i class="st-v v2" aria-hidden="true" data-deco><span class="v-q">?</span><span class="v-a"><i class="bar" style="--w:78%"></i><i class="bar" style="--w:52%"></i></span><span class="v-q q2">?</span><em class="v-t">20–30 минут</em></i></li>
+   <li class="st"><span class="num">3</span><div><b>В тот же день — письменный план:</b> <span>что делаем, как, за какой срок и сколько стоит. Не подойдёт — скажете «нет», уговаривать не буду.</span></div><i class="st-v v3" aria-hidden="true" data-deco><span class="v-sh"><b>План</b><span class="v-r"><svg class="ico"><use href="#i-check"/></svg><i class="bar dark" style="--w:68%"></i></span><span class="v-r"><svg class="ico"><use href="#i-cal"/></svg><i class="bar dark" style="--w:38%"></i></span><span class="v-r"><svg class="ico"><use href="#i-rub"/></svg><i class="bar dark" style="--w:30%"></i></span></span></i></li>
+   <li class="st"><span class="num">4</span><div><b>Если решаете делать,</b> <span>работаю по плану, этап за этапом.</span></div><i class="st-v v4" aria-hidden="true" data-deco><span class="v-st"><i></i><i></i><i></i><i></i></span></i></li>
+   <li class="st"><span class="num">5</span><div><b>Запускаю</b> <span>и отдаю инструкцию.</span></div><i class="st-v v5" aria-hidden="true" data-deco><span class="v-sw"><i></i></span><span class="v-doc"><svg class="ico"><use href="#i-doc"/></svg>Инструкция</span></i></li>
   </ol>
  </div>
 </div></section>
 
 <!-- Цена -->
-<section class="blk price" id="price" data-fx="bars"><div class="wrap">
- <h2 data-split>Сколько стоит и как платить</h2>
- <div class="pgrid">
-  <div class="pc p-bot" data-rv><div class="k">Автоматизация и AI для бизнеса</div><div class="amt">от 30&nbsp;000&nbsp;₽</div><p>Столько стоит одна задача: одно дело, которое вы сейчас делаете руками, или соединение двух программ. Ассистент на весь бизнес стоит дороже: цена растёт с числом касс, банков и программ, которые нужно подключить. Точную цену пишу в плане до оплаты.</p></div>
+<section class="sheet price blend-w2a" id="price">
+ <div class="wrap">
+  <h2 data-split>Сколько стоит и как платить</h2>
+  <div class="pgrid">
+   <div class="pc p-bot" data-rv><div class="k">Автоматизация и AI для бизнеса</div><div class="amt">от 30&nbsp;000&nbsp;₽</div><p>Столько стоит одна задача: одно дело, которое вы сейчас делаете руками, или соединение двух программ. Ассистент на весь бизнес стоит дороже: цена растёт с числом касс, банков и программ, которые нужно подключить. Точную цену пишу в плане до оплаты.</p></div>
 
-  <!-- Главное в блоке — не цена, а действие читателя: двигает ползунок, видит свои часы за год, жмёт кнопку -->
-  <div class="pc calc" id="calc" data-rv style="--d:100">
-   <label class="calc-q" for="hrs">Сколько часов в неделю уходит на рутину?</label>
-   <div class="calc-h"><b id="hrsOut">6</b> <span id="hrsUnit">часов в неделю</span></div>
-   <input type="range" id="hrs" min="1" max="30" step="1" value="6">
-   <div class="yr" id="yr" data-deco aria-hidden="true"></div>
-   <div class="calc-res" aria-live="polite">
-    <div class="calc-big"><b id="yrOut">312</b><span id="yrUnit">часов в год</span></div>
-    <small id="dayOut">это 39 рабочих дней</small>
+   <div class="pc calc" id="calc" data-rv>
+    <label class="calc-q" for="hrs">Сколько часов в неделю уходит на рутину?</label>
+    <div class="calc-h"><b id="hrsOut">6</b> <span id="hrsUnit">часов в неделю</span></div>
+    <input type="range" id="hrs" min="1" max="30" step="1" value="6">
+    <div class="yr" id="yr" aria-hidden="true" data-deco></div>
+    <div class="calc-res" aria-live="polite">
+     <div class="calc-big"><b id="yrOut">312</b><span id="yrUnit">часов в год</span></div>
+     <small id="dayOut">это 39 рабочих дней</small>
+    </div>
+    <p class="hours">На разборе посчитаем, сколько часов в неделю у вас уходит на эту рутину, — сравните с ценой сами.</p>
+    <a class="btn" href="#form">Разобрать мою задачу <span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
    </div>
-   <p class="hours">На разборе посчитаем, сколько часов в неделю у вас уходит на эту рутину, — сравните с ценой сами.</p>
-   <a class="btn" href="#form">Разобрать мою задачу <span class="ar"><svg><use href="#i-arrow"/></svg></span></a>
-  </div>
 
-  <div class="pc p-ai" data-rv><div class="k">Ассистента можно собирать по частям</div><p>Начать с одной задачи — со сверки оплат или с утренней сводки, — а остальное добавлять по плану.</p></div>
- </div>
- <div class="plist" data-rv>
-  <div class="pl"><b>После запуска</b> вы платите за сервер и нейросеть: на небольшом проекте 1000–2000&nbsp;₽ в месяц. Сумма тоже будет в плане.</div>
-  <div class="pl"><b>Оплата:</b> половина до начала, остальное — по мере того, как принимаете этапы. Этапы и суммы вы видите в плане до оплаты. На больших проектах оплату можно разбить на три части — договоримся в плане.
-   <div class="paybar" aria-hidden="true"><i class="half"></i><i></i><i></i><i></i></div>
-   <div class="paylbl" aria-hidden="true"><span>до начала</span><span>этапы</span></div>
+   <div class="pc p-ai" data-rv><div class="k">Ассистента можно собирать по частям</div><p>Начать с одной задачи — со сверки оплат или с утренней сводки, — а остальное добавлять по плану.</p></div>
   </div>
-  <div class="pl"><b>Работаю как ИП,</b> по договору.</div>
+  <div class="plist">
+   <div class="pl" data-rv><b>После запуска</b> вы платите за сервер и нейросеть: на небольшом проекте 1000–2000&nbsp;₽ в месяц. Сумма тоже будет в плане.</div>
+   <div class="pl" data-rv><b>Оплата:</b> половина до начала, остальное — по мере того, как принимаете этапы. Этапы и суммы вы видите в плане до оплаты. На больших проектах оплату можно разбить на три части — договоримся в плане.
+    <div class="paybar" aria-hidden="true"><i class="half"></i><i></i><i></i><i></i></div>
+    <div class="paylbl" aria-hidden="true"><span>до начала</span><span>этапы</span></div>
+   </div>
+   <div class="pl" data-rv><b>Работаю как ИП,</b> по договору.</div>
+  </div>
  </div>
-</div></section>
+</section>
 
 <!-- Гарантии -->
-<section class="blk guar" data-fx="guard"><div class="wrap">
- <h2 data-split>Что будет, если что-то пойдёт не так</h2>
+<section class="sheet guar">
+ <div class="shield-track"><div class="shield-stage">
+  <svg class="sh-fill" viewBox="0 0 24 24" aria-hidden="true" data-deco><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+  <div class="wrap shield-in">
+   <span class="sh-box" aria-hidden="true" data-deco><svg class="sh-mark" viewBox="0 0 24 24"><path class="sh-o" pathLength="1" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path class="sh-c" pathLength="1" d="m9 12 2 2 4-4"/></svg></span>
+   <h2>Что будет, если что-то пойдёт не так</h2>
+  </div>
+ </div></div>
+ <div class="wrap">
  <div class="gs">
 
   
-  <div class="g" data-rv>
+  <div class="g">
+   <div class="mini m-hand" data-a="q@1.8" aria-hidden="true" data-deco><div class="mini-in"><span class="bx" style="top:1.1em;width:12em;height:9.3em" data-a="fade@0 p@1.7"><small>у вас</small></span><span class="cp" style="top:1.6em" data-a="right@.1 p@.6"><svg class="ico"><use href="#i-code"/></svg>Код</span><span class="cp" style="top:4.5em" data-a="right@.2 p@.95"><svg class="ico"><use href="#i-key"/></svg>Доступы</span><span class="cp" style="top:7.4em" data-a="right@.3 p@1.3"><svg class="ico"><use href="#i-doc"/></svg>Инструкция</span><svg class="okb" viewBox="0 0 28 28" style="left:17.9em;top:4.55em;width:2.4em;height:2.4em" data-a="pop@2.4"><circle cx="14" cy="14" r="14"/><path d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg></div></div>
    <h3><svg class="shield" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path class="sh-ck" pathLength="100" d="m9 12 2 2 4-4"/></svg>Я пропаду.</h3>
    <p>Код работает на вашем сервере, доступы и аккаунты я оформляю на вас, плюс инструкция. Держать вас на крючке я не смогу: всё, чтобы продолжить с другим разработчиком, останется у вас.</p>
    
   </div>
 
-  <div class="g" data-rv>
+  <div class="g">
+   <div class="mini m-plan" aria-hidden="true" data-deco><div class="mini-in"><span class="pf" style="left:5.2em;top:2.2em;width:11em;height:7.6em" data-a="fade@0"><small>План</small></span><span class="ps" data-a="fade@.3 p@.9" data-d=".7"><small>Этап</small><i class="bar dark" style="--w:70%"></i><i class="bar" style="--w:45%"></i></span><svg class="okb" viewBox="0 0 28 28" style="left:17.4em;top:4.8em;width:2.4em;height:2.4em" data-a="pop@1.8"><circle cx="14" cy="14" r="14"/><path d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg></div></div>
    <h3><svg class="shield" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path class="sh-ck" pathLength="100" d="m9 12 2 2 4-4"/></svg>Этап не совпал с планом.</h3>
    <p>Дорабатываю, пока не совпадёт. Если не выходит, обсуждаем, какую часть оплаты вернуть.</p>
    
   </div>
 
-  <div class="g" data-rv>
+  <div class="g">
+   <div class="mini m-fix" aria-hidden="true" data-deco><div class="mini-in"><span class="nd" style="left:1.6em;top:1.4em" data-a="pop@0"><svg class="ico"><use href="#i-crm"/></svg></span><span class="nd" style="left:10.7em;top:1.4em" data-a="pop@.1"><svg class="ico"><use href="#i-gear"/></svg></span><span class="nd" style="left:19.8em;top:1.4em" data-a="pop@.2"><svg class="ico"><use href="#i-globe"/></svg></span><i class="pp" style="left:5.5em;top:2.95em;width:4.9em" data-a="grow@.3"></i><i class="pp" style="left:14.6em;top:2.95em;width:4.9em" data-a="grow@.4 loss@.8"></i><b class="bang" style="left:16.1em;top:2.25em" data-a="pop@.8 out@1.5">!</b><i class="pp bl" style="left:14.6em;top:2.95em;width:4.9em" data-a="grow@1.5"></i><svg class="okb" viewBox="0 0 28 28" style="left:16.1em;top:2.25em" data-a="pop@1.75"><circle cx="14" cy="14" r="14"/><path d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg><span class="row-c" style="top:7.3em"><span class="tagp" data-a="pop@2.05">1 рабочий день</span></span></div></div>
    <h3><svg class="shield" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path class="sh-ck" pathLength="100" d="m9 12 2 2 4-4"/></svg>Что-то сломалось или сервис без API что-то поменял у себя.</h3>
    <p>Система сама сообщает об ошибке, я чиню за один рабочий день. Первые 7&nbsp;дней после запуска — бесплатно, дальше — по условиям и цене из плана, вы видите их до оплаты.</p>
    
@@ -436,7 +609,7 @@ fbq('track', 'PageView');
 </div></section>
 
 <!-- Какую ещё рутину заберу -->
-<section class="blk svc-blk" data-fx="svc"><div class="wrap">
+<section class="sheet svc-blk alt pad blend-w2a"><div class="wrap">
  <h2 data-split>Какую ещё рутину заберу</h2>
  <p class="sub" data-rv style="--d:150">Не каждой задаче нужен ассистент. Иногда хватает соединить две программы или поставить одного бота.</p>
  <div class="svc">
@@ -444,7 +617,7 @@ fbq('track', 'PageView');
   
 
   <details class="sv" data-rv style="--d:100">
-   <summary><h3>Каждую правку вносите руками в три места.</h3><span class="pm"></span></summary>
+   <summary><div class="mini m-sync" aria-hidden="true" data-deco><div class="mini-in"><span class="nd lg" style="left:1.5em;top:2.2em" data-a="pop@0"><svg class="ico"><use href="#i-crm"/></svg><i class="bar" data-a="blue@0.5"></i></span><span class="nd lg" style="left:9.75em;top:2.2em" data-a="pop@0.1"><svg class="ico"><use href="#i-table"/></svg><i class="bar" data-a="blue@1.15"></i></span><span class="nd lg" style="left:18em;top:2.2em" data-a="pop@0.2"><svg class="ico"><use href="#i-globe"/></svg><i class="bar" data-a="blue@1.65"></i></span><i class="pp bl" style="left:7.2em;top:5.45em;width:2.35em" data-a="grow@.8"></i><i class="pp bl" style="left:15.45em;top:5.45em;width:2.35em" data-a="grow@1.3"></i></div></div><h3>Каждую правку вносите руками в три места.</h3><span class="pm"></span></summary>
    <div class="sv-b">
     
     <p>Связываю CRM, запись, таблицы, сайт и оплаты: внесли в одном месте — обновилось в остальных. Получится ли с вашими программами, скажу на разборе.</p>
@@ -452,7 +625,7 @@ fbq('track', 'PageView');
   </details>
 
   <details class="sv" data-rv>
-   <summary><h3>Клиенты спрашивают одно и то же.</h3><span class="pm"></span></summary>
+   <summary><div class="mini m-same" aria-hidden="true" data-deco><div class="mini-in"><span class="qb" style="top:1.3em" data-a="right@0">?</span><span class="qb" style="top:4.4em" data-a="right@0.2">?</span><span class="qb" style="top:7.5em" data-a="right@0.4">?</span><span class="nd rnd ac" style="left:20em;top:3.95em" data-a="pop@.7"><svg class="ico f"><use href="#i-tg"/></svg></span><span class="ab" style="top:1.3em" data-a="pop@1"><i class="bar" style="--w:80%"></i></span><span class="ab" style="top:4.4em" data-a="pop@1.2"><i class="bar" style="--w:80%"></i></span><span class="ab" style="top:7.5em" data-a="pop@1.4"><i class="bar" style="--w:80%"></i></span><span class="moon" style="left:22.5em;top:.7em" data-a="pop@1.8"><svg class="ico"><use href="#i-moon"/></svg></span></div></div><h3>Клиенты спрашивают одно и то же.</h3><span class="pm"></span></summary>
    <div class="sv-b">
     
     <p>Бот в Telegram отвечает на частые вопросы — цены, адрес, как добраться, — даже ночью, а администратор не отвлекается. Запись и оплату оформляет программа, а не нейросеть.</p>
@@ -460,7 +633,7 @@ fbq('track', 'PageView');
   </details>
 
   <details class="sv" data-rv>
-   <summary><h3>Договоры и счета собираете вручную.</h3><span class="pm"></span></summary>
+   <summary><div class="mini m-docs" aria-hidden="true" data-deco><div class="mini-in"><span class="sh" style="left:1.5em;top:1.5em;width:8.6em;height:8.5em" data-a="up@0"><small>Заявка</small><i class="bar dark" style="--w:80%"></i><i class="bar dark" style="--w:58%"></i><i class="bar dark" style="--w:70%"></i></span><i class="pp bl" style="left:10.7em;top:5.5em;width:3.2em" data-a="grow@.6"></i><span class="sh" style="left:14.5em;top:1.5em;width:9em;height:8.5em" data-a="up@.2"><small>Договор</small><i class="bar" style="--w:80%" data-a="ink@1"></i><i class="bar" style="--w:58%" data-a="ink@1.2"></i><i class="bar" style="--w:70%" data-a="ink@1.4"></i></span><svg class="okb" viewBox="0 0 28 28" style="left:22.3em;top:.5em" data-a="pop@1.9"><circle cx="14" cy="14" r="14"/><path d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg></div></div><h3>Договоры и счета собираете вручную.</h3><span class="pm"></span></summary>
    <div class="sv-b">
     
     <p>Договор и счёт собираются сами из заявки — без ручного переноса и опечаток в реквизитах.</p>
@@ -468,7 +641,7 @@ fbq('track', 'PageView');
   </details>
 
   <div class="sv dark" data-rv style="--d:100">
-   
+   <div class="mini m-where" aria-hidden="true" data-deco><div class="mini-in"><span class="wr" style="top:1.3em" data-a="right@0"><i class="bar" style="--w:34%"></i><b class="" data-a="pop@0.8">нейросеть</b></span><span class="wr" style="top:4.45em" data-a="right@0.15"><i class="bar" style="--w:26%"></i><b class="g" data-a="pop@1.1">автоматизация</b></span><span class="wr" style="top:7.6em" data-a="right@0.3"><i class="bar" style="--w:30%"></i><b class="n" data-a="pop@1.4">не менять</b></span></div></div>
    <h3>Не знаете, где вам пригодится нейросеть?</h3>
    <p>На разборе скажу, где нейросеть сэкономит время, где хватит обычной автоматизации, а где ничего менять не нужно.</p>
   </div>
@@ -478,7 +651,7 @@ fbq('track', 'PageView');
 </div></section>
 
 <!-- Кто это делает -->
-<section class="blk about-blk" data-fx="about"><div class="wrap">
+<section class="sheet about-blk pad blend-a2w"><div class="wrap">
  <div class="about">
   <div>
    <div class="about-h" data-rv><img class="ava-l" src="img/evgeny.jpg" alt="Евгений" width="112" height="112" loading="lazy"><h2>Кто это делает</h2></div>
@@ -488,14 +661,15 @@ fbq('track', 'PageView');
     <p data-rv>Если вы пришли из моих роликов в <a href="https://www.instagram.com/its.ivanoff/" target="_blank" rel="noopener">its.ivanoff</a> — там я разбираю такие проекты изнутри. Здесь можно заказать такой же проект для своего бизнеса.</p>
    </div>
   </div>
-
-  
-  
+  <div class="pathviz" aria-hidden="true" data-deco><div class="pz-in">
+   <div class="pz-row" style="top:1.6em" data-a="dim@2.3"><span class="pn" style="left:2em" data-a="pop@0"><span class="nd rnd"><svg class="ico"><use href="#i-user"/></svg></span><small>Вы</small></span><i class="pp" style="left:5.9em;top:1.55em;width:7.8em" data-a="grow@.3"></i><span class="msg3" style="left:8.1em;top:0.5em" data-a="pop@0.5"><i class="bar dark"></i><i class="bar dark"></i><i class="bar dark"></i></span><span class="pn" style="left:14em" data-a="pop@0.7"><span class="nd rnd"><svg class="ico"><use href="#i-user"/></svg></span><small>менеджер</small></span><i class="pp" style="left:17.9em;top:1.55em;width:7.8em" data-a="grow@1"></i><span class="msg3 m1" style="left:20.6em;top:0.85em" data-a="pop@1.2"><i class="bar dark"></i></span><span class="pn" style="left:26em" data-a="pop@1.4"><span class="nd rnd"><svg class="ico"><use href="#i-code"/></svg></span><small>программист</small></span><b class="bang q" style="left:28.6em;top:-1.1em" data-a="pop@1.8">?</b></div>
+   <div class="pz-row" style="top:9.6em"><span class="pn" style="left:2em" data-a="pop@2.4"><span class="nd rnd"><svg class="ico"><use href="#i-user"/></svg></span><small>Вы</small></span><i class="pp bl" style="left:5.9em;top:1.55em;width:19.8em" data-a="grow@2.7" data-d=".7"></i><span class="msg3" style="left:14.1em;top:0.5em" data-a="pop@3.2"><i class="bar dark"></i><i class="bar dark"></i><i class="bar dark"></i></span><span class="pn" style="left:26em" data-a="pop@3.3"><img class="nd rnd ph" src="img/evgeny.jpg" alt="" width="112" height="112" loading="lazy"><small>Евгений</small></span><svg class="okb" viewBox="0 0 28 28" style="left:28.6em;top:-1.1em" data-a="pop@3.7"><circle cx="14" cy="14" r="14"/><path d="M8.6 14.5l3.6 3.6 7.2-7.7"/></svg></div>
+  </div></div>
  </div>
 </div></section>
 
 <!-- Вопросы -->
-<section class="blk faq-blk" data-fx="faq"><div class="wrap">
+<section class="sheet faq-blk alt pad blend-w2a"><div class="wrap">
  <div class="faq-wrap">
   <h2 data-split>Что ещё спрашивают</h2>
   <div class="faq">
@@ -512,7 +686,7 @@ fbq('track', 'PageView');
 </div></section>
 
 <!-- Форма -->
-<section class="blk form" id="form" data-fx="send"><div class="wrap"><div class="fwrap">
+<section class="sheet form form-blue" id="form"><div class="wrap"><div class="fwrap">
  <div>
   <h2 data-split>Что вы делаете руками каждый день?</h2>
   <p class="sub" data-rv style="--d:150">Оставьте Telegram. Напишу, задам пару вопросов и пришлю план. Решать будете вы.</p>
@@ -530,6 +704,8 @@ fbq('track', 'PageView');
   <svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.2 3.6 10.7c-.9.4-.9 1.1-.2 1.3l4.3 1.4 1.7 5.1c.2.6.4.8.8.8s.6-.2.9-.5l2.1-2 4.3 3.2c.8.4 1.4.2 1.6-.7l2.8-13.4c.3-1.2-.4-1.7-1.4-1.3z"/></svg>
  </div>
 </div></div></section>
+
+</main>
 
 <div class="wrap"><footer class="foot">
  <a class="logo" href="#" aria-label="ivanoff.pro — в начало страницы">ivanoff<i>.pro</i></a>
@@ -555,9 +731,11 @@ fbq('track', 'PageView');
 
 <div class="sticky"><a class="btn" href="#form">Разобрать мою задачу <span class="ar"><svg><use href="#i-arrow"/></svg></span></a></div>
 
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/engine.js" defer></script>
 <script src="js/lead.js" defer></script>
-<script src="js/fx.js" defer></script>
 <script src="js/blocks.js" defer></script>
+<script src="js/scenes.js" defer></script>
 </body>
 </html>

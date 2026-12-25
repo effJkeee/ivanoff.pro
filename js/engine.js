@@ -1,14 +1,18 @@
-/* ivanoff.pro — общее для страницы: помощники, шина прокрутки, появление блоков. Без библиотек.
-   Остальные файлы берут всё нужное из window.IV. Порядок подключения: engine, lead, world, story, chapters. */
+/* ivanoff.pro — общее для страницы: помощники, шина прокрутки, липкая кнопка, счёт цифр, раскрывашки.
+   Версия 5 (25.12.2026), стиль «Витрина». Остальные файлы берут всё нужное из window.IV.
+   Порядок подключения: gsap, ScrollTrigger, engine, lead, blocks, scenes. */
 (function () {
   "use strict";
 
   var root = document.documentElement;
-  root.classList.add("js"); // включает появление при прокрутке; без скрипта всё видно сразу
+  root.classList.add("js");
 
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still\b/.test(location.search);
+  // без движения или без GSAP страница стоит в итоговых кадрах: ничего не спрятано, сцены не прилипают
+  var live = !reduce && !!(window.gsap && window.ScrollTrigger);
+  if (!live) root.classList.add("still");
+
   var desktop = matchMedia("(min-width: 900px)");
-  var wide = matchMedia("(min-width: 1024px)"); // с этой ширины макет бизнеса стоит справа от текста
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
@@ -44,17 +48,15 @@
   function onScroll(fn) { subs.push(fn); }
 
   var IV = window.IV = {
-    root: root, reduce: reduce, desktop: desktop, wide: wide,
+    root: root, reduce: !live, live: live, desktop: desktop,
     $: $, $$: $$, sleep: sleep, EASE: EASE,
-    whenVisible: whenVisible, onScroll: onScroll, refresh: queue,
-    storyPinned: null // ставит story.js: макет сейчас прилип к верху экрана телефона
+    whenVisible: whenVisible, onScroll: onScroll, refresh: queue
   };
 
-  /* ===== Шапка-таблетка на десктопе и липкая кнопка на телефоне =====
-     Липкая кнопка видна, только когда в кадре нет другой кнопки и формы
-     и пока макет не прилип к верху экрана: иначе тексту не хватает места. */
-  var sticky = $(".sticky"), heroBtn = $(".hero .btn"), navbar = $(".navbar"), form = $("#form");
-  var inlineBtns = $$(".btn").filter(function (b) { return !sticky.contains(b) && !b.closest(".nav"); });
+  /* ===== Липкая кнопка на телефоне =====
+     Видна, когда первый экран пройден и в кадре нет другой кнопки заявки и формы. */
+  var sticky = $(".sticky"), heroBtn = $(".hero .btn"), form = $("#form");
+  var inlineBtns = $$(".btn").filter(function (b) { return !sticky.contains(b) && !b.closest(".nav") && !b.closest("dialog"); });
   onScroll(function (vh) {
     var pastHero = heroBtn.getBoundingClientRect().bottom < 0;
     var formInView = form.getBoundingClientRect().top < vh;
@@ -62,60 +64,14 @@
       var r = b.getBoundingClientRect();
       return r.top < vh && r.bottom > 0 && r.width > 0;
     });
-    var pinned = IV.storyPinned ? IV.storyPinned() : false;
-    sticky.classList.toggle("on", pastHero && !formInView && !btnInView && !pinned);
-    navbar.classList.toggle("float", scrollY > 48);
+    sticky.classList.toggle("on", pastHero && !formInView && !btnInView);
   });
-
-  /* ===== Заголовки с data-split режутся на слова: слова переворачиваются в глубине ===== */
-  $$("[data-split]").forEach(function (h) {
-    var words = h.textContent.trim().split(" ");
-    h.setAttribute("aria-label", h.textContent.trim());
-    var box = document.createElement("span");
-    box.setAttribute("aria-hidden", "true");
-    words.forEach(function (word, i) {
-      var w = document.createElement("span"), inner = document.createElement("span");
-      w.className = "w";
-      w.style.setProperty("--i", i);
-      inner.textContent = word;
-      w.appendChild(inner);
-      box.appendChild(w);
-      if (i < words.length - 1) box.appendChild(document.createTextNode(" "));
-    });
-    h.textContent = "";
-    h.appendChild(box);
-  });
-
-  /* ===== Появление при прокрутке: data-rv и data-split получают класс .in ===== */
-  (function () {
-    var els = $$("[data-rv], [data-split]");
-    if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("in"); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add("in");
-        io.unobserve(e.target);
-      });
-    }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-
-  /* ===== Точки холста в сценах темнеют под курсором ===== */
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    $$(".scene").forEach(function (scene) {
-      scene.addEventListener("pointermove", function (e) {
-        var r = scene.getBoundingClientRect();
-        scene.style.setProperty("--mx", (e.clientX - r.left) + "px");
-        scene.style.setProperty("--my", (e.clientY - r.top) + "px");
-      });
-    });
-  }
 
   /* ===== Цифры досчитываются от нуля: «+30%» → «+0%» … «+30%» =====
-     На первом экране — сразу, цифры кейса (data-count) — когда доехали до них. */
+     Только на первом экране; цифры кейса (data-count) считает прокрутка — js/scenes.js. */
   function countUp(el, delay) {
     var m = el.textContent.trim().match(/^(\D*)(\d+)(.*)$/);
-    if (!m || reduce) return;
+    if (!m || !live) return;
     var to = +m[2], dur = 1200;
     el.style.minWidth = el.getBoundingClientRect().width + "px"; // текст рядом не прыгает
     el.textContent = m[1] + "0" + m[3];
@@ -130,25 +86,11 @@
     }, delay);
   }
   if ($(".proof .pill")) countUp($(".proof .pill"), 900);
-  (function () {
-    var els = $$("b[data-count]");
-    if (reduce || !els.length || !("IntersectionObserver" in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var d = parseInt(getComputedStyle(e.target.parentNode).getPropertyValue("--d"), 10) || 0;
-        countUp(e.target, d + 150);
-      });
-    }, { threshold: 0.6 });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-
   /* ===== Раскрывашки открываются и закрываются плавно ===== */
-  $$("details.acc, .faq details, details.sv").forEach(function (d) {
+  $$(".faq details, details.sv").forEach(function (d) {
     var s = $("summary", d), isService = d.classList.contains("sv");
     if (!s) return;
-    if (reduce || !d.animate) {
+    if (!live || !d.animate) {
       // без анимации: услуги на десктопе всё равно не сворачиваются
       if (isService) s.addEventListener("click", function (e) { if (desktop.matches) e.preventDefault(); });
       return;
@@ -171,6 +113,7 @@
         if (!opening) d.open = false;
         d.style.overflow = "";
         anim = null;
+        if (IV.relayout) IV.relayout(); // высота блока изменилась — листы и сцены пересчитываются
       };
     });
   });
