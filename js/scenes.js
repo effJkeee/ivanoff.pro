@@ -580,86 +580,32 @@
     });
   })();
 
-  /* ===== Блок 3: ассистент в разобранном виде → слои складываются в чат ===== */
+  /* ===== Блок 3: демо-чат ассистента. Схема из четырёх слоёв убрана 31.12.2026:
+     чат поднимается на место, сам задаёт первый вопрос и стоит, пока его читают ===== */
   (function () {
     var track = $(".ask-track"), head = $(".ask-head"), stage = $(".ask-stage");
-    var stack = $("#stack"), spin = $(".stack-spin", stack), layers = $$(".layer", stack), pins = layers.map(function (l) { return $(".pin", l); });
-    var notes = $$(".notes li"), bead = $(".bead", stack), cap = $(".cap", stage);
-    var RX = 62, RZ = -34, SIN = Math.sin(RX * Math.PI / 180);
-    function g() { // размеры сцены под ширину экрана
-      // масштаб GSAP не трогает ось Z: шаг между слоями на экране равен gap × sin(RX) при любом масштабе
-      var d = desktop.matches, H = innerHeight - 56, s = d ? Math.min(.7, H / 1180) : Math.min(.42, H / 1800), gap = d ? Math.min(165, H / 5.1) : Math.min(132, H / 5.9);
-      return { s: s, gap: gap, x: d ? -stage.clientWidth * .13 : -(stage.clientWidth / 2 - 140), lift: gap * SIN * 1.5 };
-    }
-    gsap.set(spin, { rotationZ: RZ });
-    gsap.set(stack, { rotationX: RX, scale: function () { return g().s; }, x: function () { return g().x; } });
-    layers.forEach(function (l, i) { gsap.set(l, { z: i * 10 }); });
-    gsap.set(cap, { opacity: 0 });
-    gsap.set(bead, { left: "80%", top: "84%" });
-
-    function pinNotes() {
-      var sr = stage.getBoundingClientRect();
-      notes.forEach(function (n, i) {
-        var r = pins[i].getBoundingClientRect();
-        // подпись не выходит за правый край сцены (узкий телефон)
-        var nx = Math.min(r.left - sr.left + (desktop.matches ? 20 : 10), sr.width - n.offsetWidth - 8);
-        n.style.transform = "translate(" + Math.round(nx) + "px," + Math.round(r.top - sr.top - n.offsetHeight / 2) + "px)";
-      });
-    }
+    var stack = $("#stack"), chat = $(".l-chat", stack), cap = $(".cap", stage);
     var asked = false;
     var tl = scene({
       trigger: track, scrub: .7, invalidateOnRefresh: true,
-      start: function () { return "top+=" + (desktop.matches ? 0 : head.offsetHeight) + " " + (desktop.matches ? "top" : "40%"); },
-      end: "bottom bottom", onUpdate: pinNotes, onRefresh: pinNotes
+      start: function () { return "top+=" + (desktop.matches ? 0 : head.offsetHeight) + " " + (desktop.matches ? "55%" : "70%"); },
+      end: "bottom bottom"
     });
-    gsap.ticker.add(pinNotes);
-
-    // слои разъезжаются
-    layers.forEach(function (l, i) { tl.to(l, { z: function () { return i * g().gap; }, duration: 1.3, ease: "power2.inOut" }, 0); });
-    tl.to(stack, { y: function () { return g().lift; }, duration: 1.3, ease: "power2.inOut" }, 0);
-    function note(i, at) { tl.fromTo(notes[i], { opacity: 0 }, { opacity: 1, duration: .35 }, at); }
-    function hop(from, at) { // данные поднимаются со слоя на слой
-      tl.fromTo(bead, { z: function () { return from * g().gap + 20; }, opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .15 }, at)
-        .to(bead, { z: function () { return (from + 1) * g().gap + 20; }, duration: .5, ease: "power1.inOut" }, at + .1)
-        .to(bead, { opacity: 0, scale: .4, duration: .12 }, at + .58);
-    }
-    // 1 — источники
-    note(0, 1.1);
-    tl.from($$(".tile", layers[0]), { opacity: .25, scale: .94, duration: .35, stagger: .12 }, 1.1)
-      .from($$(".tile .bar", layers[0]), { scaleX: 0, duration: .3, stagger: .12 }, 1.2);
-    hop(0, 1.75);
-    // 2 — сверка
-    note(1, 2.3);
-    tl.from($$(".mr u", layers[1]), { scaleX: 0, duration: .3, stagger: .1 }, 2.35)
-      .from($(".mr em", layers[1]), { scale: 0, duration: .35, ease: "back.out(2.5)" }, 2.75);
-    hop(1, 3.1);
-    // 3 — проверки
-    note(2, 3.65);
-    tl.from($$(".cks path", layers[2]), { strokeDashoffset: 1, duration: .22, stagger: .08, ease: "none" }, 3.7);
-    hop(2, 4.5);
-    // 4 — ответ
-    note(3, 5.05);
-    tl.to({}, { duration: .5 }, 5.2);
-    // слои складываются, верхний поворачивается к читателю и становится чатом
-    tl.to(notes, { opacity: 0, duration: .3 }, 5.8)
-      .to(layers.slice(0, 3), { z: 0, autoAlpha: 0, duration: 1.2, ease: "power2.inOut", stagger: .04 }, 5.9)
-      .to(layers[3], { z: 0, duration: 1.2, ease: "power2.inOut" }, 5.9)
-      .to(stack, { rotationX: 0, scale: 1, x: 0, y: 0, duration: 1.4, ease: "power2.inOut" }, 6)
-      .to(spin, { rotationZ: 0, duration: 1.4, ease: "power2.inOut" }, 6)
-      .to(cap, { opacity: 1, duration: .4 }, 7.2)
-      .call(function () { if (!asked) { asked = true; if (IV.chatAsk) IV.chatAsk(0); } }, null, 7.3)
-      .to({}, { duration: 2.2 }, 7.4);
+    tl.fromTo(chat, { y: 140, opacity: 0, scale: .94 }, { y: 0, opacity: 1, scale: 1, duration: .9, ease: "power2.out" }, 0)
+      .fromTo(cap, { opacity: 0 }, { opacity: 1, duration: .4 }, .7)
+      .call(function () { if (!asked) { asked = true; if (IV.chatAsk) IV.chatAsk(0); } }, null, .85)
+      .to({}, { duration: 2.6 }, .9);
     // переход: серая плашка того же размера, что чат, растёт из-под него на весь экран — это фон следующего блока
     var sc3 = $(".scene3d", stage), plate = mk("pl", stage, true);
     function box() { return { x: sc3.offsetLeft + stack.offsetLeft, y: sc3.offsetTop + stack.offsetTop, w: stack.offsetWidth, h: stack.offsetHeight }; }
     // растёт размером, а не масштабом: все четыре края доходят до краёв экрана одновременно, как окно, которое раскрывают
-    tl.fromTo(plate, { opacity: 0 }, { opacity: 1, duration: .1 }, 9.5)
+    tl.fromTo(plate, { opacity: 0 }, { opacity: 1, duration: .1 }, 3.6)
       .fromTo(plate, { x: function () { return box().x; }, y: function () { return box().y; }, width: function () { return box().w; }, height: function () { return box().h; }, borderRadius: 30 },
-        { x: function () { return -stage.getBoundingClientRect().left - 2; }, y: 0, width: function () { return innerWidth + 4; }, height: function () { return stage.offsetHeight + 2; }, borderRadius: 0, duration: 1.5, ease: "power2.inOut" }, 9.6)
-      .to([head, cap], { opacity: 0, duration: .5 }, 9.6)
-      .to(layers[3], { scale: .9, autoAlpha: 0, duration: .6, ease: "power2.in" }, 10.5)
-      .to({}, { duration: .3 }, 11.2);
-    snapZone(tl, 9.5, 9.3, 0, 0, ".caps-blk");
+        { x: function () { return -stage.getBoundingClientRect().left - 2; }, y: 0, width: function () { return innerWidth + 4; }, height: function () { return stage.offsetHeight + 2; }, borderRadius: 0, duration: 1.5, ease: "power2.inOut" }, 3.7)
+      .to([head, cap], { opacity: 0, duration: .5 }, 3.7)
+      .to(chat, { scale: .9, autoAlpha: 0, duration: .6, ease: "power2.in" }, 4.6)
+      .to({}, { duration: .3 }, 5.3);
+    snapZone(tl, 3.6, 3.4, 0, 0, ".caps-blk");
   })();
 
   /* ===== Докрутка переходов =====
