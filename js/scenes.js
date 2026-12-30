@@ -99,34 +99,55 @@
       tl.to(fills[i], { scale: 1, duration: .35, ease: "back.out(2.2)" }, at)
         .to($(".c-tick", li[i]), { strokeDashoffset: 0, duration: .3 }, at + .12);
     }
-    // 1: три источника сходятся в итог
+    // слова ответа появляются по одному, как будто их печатают
+    function words(el) {
+      el.innerHTML = el.textContent.trim().split(/\s+/).map(function (w) { return '<span class="hx-w">' + w + '</span>'; }).join(" ");
+      return $$(".hx-w", el);
+    }
+    // вопрос, «печатает…», ответ: at — когда приходит вопрос
+    function talk(p, at) {
+      tl.from($(".hx-bb.out", p), { scale: .85, y: 20, opacity: 0, transformOrigin: "100% 100%", duration: .4, ease: "back.out(1.5)" }, at)
+        .from($(".hx-typing", p), { scale: .7, opacity: 0, transformOrigin: "0% 100%", duration: .25, ease: "back.out(1.8)" }, at + .45)
+        .to($(".hx-typing", p), { opacity: 0, duration: .12 }, at + .9)
+        .from($(".hx-ans", p), { scale: .9, opacity: 0, transformOrigin: "0% 0%", duration: .3, ease: "power2.out" }, at + .95);
+      return at + 1.05;
+    }
+    // 1: клиент пишет ночью — ответ приходит сразу
     inn(tl, pv[0], 0); light(0, .1);
-    tl.from($$(".chip", pv[0]), { y: 24, opacity: 0, duration: .4, stagger: .1 }, .2)
-      .from($$(".wires path", pv[0]), { strokeDashoffset: 1, duration: .7, ease: "none", stagger: .08 }, .7)
-      .from($(".sum", pv[0]), { y: 30, opacity: 0, duration: .45 }, 1.2)
-      .from($$(".sum .bar", pv[0]), { scaleX: 0, duration: .35, stagger: .05 }, 1.4)
-      .from($(".ok", pv[0]), { scale: 0, transformOrigin: "50% 50%", duration: .35, ease: "back.out(2.5)" }, 1.95);
-    done(0, 2.05);
+    tl.from($(".hx-day", pv[0]), { scale: .7, opacity: 0, duration: .3, ease: "back.out(1.8)" }, .25);
+    var t1 = talk(pv[0], .45);
+    tl.from(words($(".hx-say", pv[0])), { opacity: 0, y: 6, duration: .12, stagger: .03 }, t1)
+      .from($(".hx-ans time", pv[0]), { opacity: 0, duration: .2 }, t1 + .5);
+    done(0, 2.15);
     out(tl, pv[0], 2.7);
-    // 2: проверяет оплаты по одной, находит ту, что не дошла
-    var pays = $$(".pay", pv[1]);
+    // 2: проверяет заявки по одной, находит ту, что без ответа, и закрывает её
+    var rqs = $$(".hx-rq", pv[1]), miss = $(".hx-rq.miss", pv[1]), cntEl = $(".hx-cnt", pv[1]);
     inn(tl, pv[1], 3); light(1, 3.1);
-    tl.from(pays, { x: -30, opacity: 0, duration: .35, stagger: .07 }, 3.15);
-    pays.forEach(function (p, i) {
-      var at = 3.8 + i * .25;
-      if (p.classList.contains("miss")) {
-        tl.to(p, { "--m": 1, duration: .3 }, at)
-          .from($(".tag", p), { scale: 0, opacity: 0, transformOrigin: "100% 50%", duration: .35, ease: "back.out(2.2)" }, at + .1);
-      } else tl.to($(".dot", p), { backgroundColor: ACCENT, duration: .25 }, at);
+    tl.from(rqs, { x: -24, opacity: 0, duration: .3, stagger: .07 }, 3.15);
+    rqs.forEach(function (r, i) {
+      var at = 3.65 + i * .2;
+      if (r === miss) {
+        tl.to(r, { "--m": 1, duration: .3 }, at)
+          .from($(".hx-tag:not(.fix)", r), { scale: 0, opacity: 0, transformOrigin: "100% 50%", duration: .35, ease: "back.out(2.2)" }, at + .05);
+      } else {
+        tl.to($(".hx-dot", r), { backgroundColor: ACCENT, duration: .25 }, at)
+          .from($(".hx-s", r), { opacity: 0, x: 10, duration: .25 }, at);
+      }
     });
-    done(1, 5.1);
+    tl.to(miss, { "--m": 0, duration: .3 }, 4.8)
+      .to($(".hx-tag:not(.fix)", miss), { opacity: 0, scale: .8, duration: .2 }, 4.8)
+      .from($(".hx-tag.fix", miss), { scale: 0, opacity: 0, transformOrigin: "100% 50%", duration: .35, ease: "back.out(2.2)" }, 4.9)
+      .to($(".hx-dot", miss), { backgroundColor: ACCENT, duration: .25 }, 4.9);
+    done(1, 5.15);
     out(tl, pv[1], 5.7);
-    // 3: утреннее сообщение
+    // 3: вопрос про цифры — ответ с числом и графиком
+    var numv = $(".hx-num", pv[2]), cnt = { v: +numv.getAttribute("data-to") };
+    function showNum() { numv.textContent = String(Math.round(cnt.v / 100) * 100).replace(/\B(?=(\d{3})+$)/g, "\u00a0"); }
     inn(tl, pv[2], 6); light(2, 6.1);
-    tl.from($(".time", pv[2]), { scale: .7, opacity: 0, duration: .45, ease: "back.out(1.8)" }, 6.2)
-      .from($(".msg", pv[2]), { scale: .85, y: 30, opacity: 0, transformOrigin: "0% 100%", duration: .5, ease: "back.out(1.5)" }, 6.6)
-      .from($$(".todo svg", pv[2]), { scale: 0, transformOrigin: "50% 50%", duration: .3, ease: "back.out(2.5)", stagger: .22 }, 7.1)
-      .from($$(".todo .bar", pv[2]), { scaleX: 0, duration: .3, stagger: .22 }, 7.15);
+    var t3 = talk(pv[2], 6.25);
+    tl.from(cnt, { v: 0, duration: .5, ease: "power2.out", onUpdate: showNum }, t3)
+      .from(words($(".hx-say", pv[2])), { opacity: 0, y: 6, duration: .12, stagger: .03 }, t3 + .25)
+      .from($$(".hx-cols i", pv[2]), { scaleY: 0, duration: .3, ease: "back.out(1.6)", stagger: .05 }, t3 + .45);
     done(2, 8.05);
     // переход в блок боли: серая площадка раскрывается на весь экран и становится его фоном
     var stage = $(".promises-stage"), pviz = $(".pviz", stage), sq = mk("sq", pviz, true);
@@ -142,54 +163,46 @@
     snapZone(tl, 8.8, 8.45, 0, 0, "#pain");
   })();
 
-  /* ===== Блок 2: четыре потери, у каждой своя картинка ===== */
+  /* ===== Блок 2: три места, где уходят деньги; у каждого своя картинка (с 31.12.2026) ===== */
   (function () {
-    var li = $$("#fails li"), kv = $$(".kviz .pv");
+    var li = $$("#fails li"), kFeed = $(".kviz .k4"), kTbl = $(".kviz .k1"), kRep = $(".kviz .k2");
     var tl = scene({ trigger: ".pain-track", start: "top 45%", end: "bottom bottom", scrub: .6, invalidateOnRefresh: true });
     function focus(i, at) {
       tl.to(li[i], { color: INK, "--o": 1, duration: .45 }, at);
       if (i) tl.to(li[i - 1], { color: MUTE, duration: .45 }, at);
     }
-    // 1: таблицу заполняют руками, каждый день
-    var rows = $$(".k1 .tr:not(.th)"), cur = $(".k1 .cur"), week = $$(".k1 .week span");
-    inn(tl, kv[0], 0); focus(0, .1);
-    tl.set(cur, { x: function () { return rows[0].offsetLeft + 10; }, y: function () { return rows[0].offsetTop + 10; } }, 0);
-    rows.forEach(function (r, i) {
-      var at = .5 + i * .5;
+    // 1: сообщение клиента в 23:40 уезжает вверх под новыми и гаснет
+    var feed = $(".feed", kFeed), task = $(".fb.task", kFeed), rest = $$(".fb:not(.task)", kFeed);
+    inn(tl, kFeed, 0); focus(0, .1);
+    tl.fromTo(feed, { y: function () { return feed.offsetHeight - task.offsetHeight; } }, { y: 0, duration: 1.8, ease: "none" }, .3)
+      .from(rest, { opacity: 0, scale: .9, duration: .3, stagger: .32 }, .4)
+      .to(task, { opacity: .22, scale: .94, transformOrigin: "0% 50%", duration: .9 }, 1.3);
+    out(tl, kFeed, 2.7);
+    // 2: заявки переносят в таблицу руками; последняя строка остаётся пустой — эту не перенесли
+    var rows = $$(".tr:not(.th)", kTbl), cur = $(".cur", kTbl), week = $$(".week span", kTbl), last = rows[rows.length - 1];
+    inn(tl, kTbl, 3); focus(1, 3.1);
+    tl.set(cur, { x: function () { return rows[0].offsetLeft + 10; }, y: function () { return rows[0].offsetTop + 10; } }, 0)
+      .set($$("b", last), { scaleX: 0 }, 0);
+    rows.slice(0, -1).forEach(function (r, i) {
+      var at = 3.5 + i * .5;
       tl.to(cur, { x: function () { return r.offsetWidth * .1; }, y: function () { return r.offsetTop + r.offsetHeight * .4; }, duration: .15, ease: "power1.inOut" }, at)
         .to(cur, { x: function () { return r.offsetWidth * .86; }, duration: .35, ease: "none" }, at + .15)
         .from($$("b", r), { scaleX: 0, duration: .12, stagger: .085, ease: "none" }, at + .15);
     });
-    tl.to(week, { backgroundColor: INK, color: "#fff", duration: .15, stagger: .28 }, .5);
-    out(tl, kv[0], 2.7);
-    // 2: три отчёта и счёт не сходятся
-    inn(tl, kv[1], 3); focus(1, 3.1);
-    tl.from($$(".rep", kv[1]), { y: -24, opacity: 0, duration: .4, stagger: .12 }, 3.2)
-      .from($$(".wires path", kv[1]), { opacity: 0, duration: .35, stagger: .15 }, 3.8)
-      .from($(".acct", kv[1]), { y: 24, opacity: 0, duration: .4 }, 4.2)
-      .from($(".neq", kv[1]), { scale: 0, duration: .45, ease: "back.out(2.6)" }, 4.75)
-      .to($(".acct .bar", kv[1]), { backgroundColor: LOSS, duration: .3 }, 4.85);
-    out(tl, kv[1], 5.7);
-    // 3: зарплаты проверяют по одной
-    var sal = $$(".sal", kv[2]), lens = $(".lens", kv[2]);
-    inn(tl, kv[2], 6); focus(2, 6.1);
-    tl.from(sal, { x: -24, opacity: 0, duration: .35, stagger: .08 }, 6.2)
-      .fromTo(lens, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .3 }, 6.6);
-    sal.forEach(function (s, i) {
-      var at = 6.8 + i * .42;
-      tl.to(lens, { top: function () { return s.offsetTop + s.offsetHeight / 2 - lens.clientHeight * .42; }, duration: .28, ease: "power1.inOut" }, at)
-        .from($(".cb path", s), { strokeDashoffset: 1, duration: .2, ease: "none" }, at + .24);
-    });
-    out(tl, kv[2], 8.7);
-    // 4: задача уезжает вверх под новыми сообщениями и гаснет
-    var feed = $(".feed", kv[3]), task = $(".fb.task", kv[3]), rest = $$(".fb:not(.task)", kv[3]);
-    inn(tl, kv[3], 9); focus(3, 9.1);
-    tl.fromTo(feed, { y: function () { return feed.offsetHeight - task.offsetHeight; } }, { y: 0, duration: 2, ease: "none" }, 9.3)
-      .from(rest, { opacity: 0, scale: .9, duration: .3, stagger: .36 }, 9.4)
-      .to(task, { opacity: .22, scale: .94, transformOrigin: "0% 50%", duration: 1 }, 10.3);
-    // итог: все четыре вместе
-    tl.to(li, { color: INK, duration: .5 }, 11.6)
-      .to({}, { duration: .8 }, 11.8);
+    tl.to(week, { backgroundColor: INK, color: "#fff", duration: .15, stagger: .2 }, 3.5)
+      .to(cur, { opacity: 0, duration: .25 }, 5.05)
+      .to($$("i", last), { backgroundColor: "#FFE4DC", boxShadow: "inset 0 0 0 .12em " + LOSS, duration: .35, stagger: .05 }, 5.1);
+    out(tl, kTbl, 5.9);
+    // 3: три отчёта и итог не сходятся
+    inn(tl, kRep, 6.2); focus(2, 6.3);
+    tl.from($$(".rep", kRep), { y: -24, opacity: 0, duration: .4, stagger: .12 }, 6.4)
+      .from($$(".wires path", kRep), { opacity: 0, duration: .35, stagger: .15 }, 7)
+      .from($(".acct", kRep), { y: 24, opacity: 0, duration: .4 }, 7.4)
+      .from($(".neq", kRep), { scale: 0, duration: .45, ease: "back.out(2.6)" }, 7.95)
+      .to($(".acct .bar", kRep), { backgroundColor: LOSS, duration: .3 }, 8.05);
+    // итог: все три вместе
+    tl.to(li, { color: INK, duration: .5 }, 8.9)
+      .to({}, { duration: .8 }, 9.1);
   })();
 
   /* ===== Вывод блока боли: слова загораются, потом из галочки расходится белый круг —
@@ -199,7 +212,7 @@
     var words = span.innerHTML.split(/[ \n\t]+/).filter(Boolean), second = false;
     span.setAttribute("aria-label", span.textContent);
     span.innerHTML = words.map(function (w) {
-      if (w === "Ассистент") second = true;
+      if (w === "Ниже") second = true; // вторая половина вывода — «Ниже — четыре способа закрыть каждое место»
       return '<span class="lw' + (second ? " hl" : "") + '" aria-hidden="true">' + w + "</span>";
     }).join(" ");
     var lw = $$(".lw", span), ci = mk("ci", box);
@@ -217,7 +230,7 @@
       .to(span, { opacity: 0, duration: .5 }, 4.1)
       .to(svg, { opacity: 0, scale: 1.6, duration: .5 }, 4.5)
       .to({}, { duration: .15 }, 5);
-    snapZone(tl, 3.5, 3.1, 0, 0, "#ask-blk");
+    snapZone(tl, 3.5, 3.1, 0, 0, "#ways");
   })();
 
   /* ===== Маленькие схемы в карточках =====
@@ -267,6 +280,29 @@
       .fromTo(cards[1], { rotation: d(2), y: d(18) }, { rotation: 0, y: 0, duration: 1, ease: "power2.out" }, 0)
       .fromTo(cards[2], { xPercent: d(-103), rotation: d(8), y: d(70) }, { xPercent: 0, rotation: 0, y: 0, duration: 1, ease: "power2.out" }, 0);
     cards.forEach(function (c, i) { miniScene($(".mini", c), c, "top " + (64 - i * 5) + "%", "top " + (22 - i * 5) + "%"); });
+  })();
+
+  /* ===== Четыре способа: в шапке каждой карточки играет своя схема, пока карточка проходит по экрану ===== */
+  $$(".ways-g .cap-c").forEach(function (c) {
+    var tl = miniScene($(".mini", c), c, "top 82%", "top 30%");
+    tl.fromTo(c, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: "power2.out" }, 0);
+  });
+
+  /* ===== Кейс 1: цепочка «сотрудник → руководитель → CRM → сайт» загорается по шагам ===== */
+  (function () {
+    var flow = $(".kase #flow");
+    if (!flow) return;
+    var items = $$("#chain .it", flow);
+    var tl = scene({ trigger: flow, start: "top 80%", end: "top 25%", scrub: .6 });
+    items.forEach(function (it, i) {
+      var at = i;
+      tl.fromTo(it, { opacity: .4 }, { opacity: 1, duration: .3 }, at)
+        .fromTo($(".c-fill", it), { opacity: 0 }, { opacity: 1, duration: .25 }, at + .5)
+        .fromTo($(".c-tick", it), { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: .3 }, at + .55);
+      minis($(".mini", it), tl, at);
+      if (i < items.length - 1) tl.fromTo(it, { "--c": 0 }, { "--c": 1, duration: .25, ease: "none" }, at + .78);
+    });
+    tl.to({}, { duration: .2 }, items.length);
   })();
 
   /* ===== Гарантии: на сером рисуется щит, из него расходится белый — фон блока, потом заголовок =====
@@ -395,7 +431,7 @@
     var q = function (sel) { return $(sel, v); };
     var data = q(".t-data"), nn = q(".t-nn"), prog = q(".t-prog"), you = q(".t-you"), bin = q(".t-bin"), staff = q(".t-staff");
     var rows = $$(".bar", data), stop = q(".t-stop"), sum = q(".t-sum"), draft = q(".t-draft"), btn = q(".t-btn"), ret = q(".t-ret");
-    var T = [0, 3, 6, 8.2, 10.4, 12.6, 14.8], cur = -1;
+    var T = [0, 3, 6, 8.2, 10.4, 12.6, 14.8, 17], cur = -1;
     function step() {
       var t = tl.time(), s = 0;
       for (var i = 0; i < T.length; i++) if (t >= T[i] - .05) s = i;
@@ -445,7 +481,12 @@
     // 5: у сотрудника свой срез
     pop(staff, 14.8); draw(".l-staff", 15.2, .6);
     tl.fromTo($$(".t-bars .bar", staff), { scaleX: 0 }, { scaleX: 1, transformOrigin: "0% 50%", duration: .3, stagger: .15 }, 15.7)
-      .to({}, { duration: 1 }, 16.4);
+      .to({}, { duration: .5 }, 16.4);
+    // 6: клиенту нейросеть отвечает только по материалам; чего не нашла — передаёт человеку
+    tl.fromTo(nn, { boxShadow: "0 0 0 0em rgba(10,108,255,0)" }, { boxShadow: "0 0 0 .35em rgba(10,108,255,.35)", duration: .3 }, 17)
+      .to(nn, { boxShadow: "0 0 0 0em rgba(10,108,255,0)", duration: .3 }, 17.7)
+      .fromTo(you, { boxShadow: "0 0 0 0em rgba(10,108,255,0)" }, { boxShadow: "0 0 0 .35em rgba(10,108,255,.35)", duration: .3 }, 17.8)
+      .to({}, { duration: 1 }, 18.4);
     step();
   })();
 
@@ -553,7 +594,9 @@
       var sr = stage.getBoundingClientRect();
       notes.forEach(function (n, i) {
         var r = pins[i].getBoundingClientRect();
-        n.style.transform = "translate(" + Math.round(r.left - sr.left + (desktop.matches ? 20 : 10)) + "px," + Math.round(r.top - sr.top - n.offsetHeight / 2) + "px)";
+        // подпись не выходит за правый край сцены (узкий телефон)
+        var nx = Math.min(r.left - sr.left + (desktop.matches ? 20 : 10), sr.width - n.offsetWidth - 8);
+        n.style.transform = "translate(" + Math.round(nx) + "px," + Math.round(r.top - sr.top - n.offsetHeight / 2) + "px)";
       });
     }
     var asked = false;

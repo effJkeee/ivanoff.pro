@@ -1,5 +1,5 @@
-/* ivanoff.pro — поведение блоков: демо-чат, диалоги примера, лента экранов, шаги, ползунок цены.
-   Версия 5 (25.12.2026). Логика чата, ленты, диалогов и ползунка — та же, что на прежнем сайте. */
+/* ivanoff.pro — поведение блоков: демо-чат, диалоги примера, лента экранов, шаги, расчёт потерь у цены.
+   Версия 5 (25.12.2026). Логика чата, ленты и диалогов — та же, что на прежнем сайте; расчёт у цены — с 31.12.2026. */
 (function () {
   "use strict";
   var IV = window.IV, root = IV.root, reduce = IV.reduce, desktop = IV.desktop;
@@ -34,33 +34,63 @@
     sync();
   })();
 
-  /* ===== Экраны бота: клик открывает скриншот крупно ===== */
+  /* ===== Экраны бота: клик открывает экран крупно; там же они листаются стрелками, клавишами и пальцем ===== */
   (function () {
     var zoom = $("#zoom");
     if (!zoom || !zoom.showModal) return;
-    var big = $("img", zoom), frame = null;
-    $$(".shot-b").forEach(function (b) {
+    var big = $("img", zoom), shots = $$(".shot-b"), frame = null, cur = 0;
+    function btn(cls, label, d) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "zoom-nav " + cls; b.setAttribute("aria-label", label);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+      zoom.appendChild(b);
+      return b;
+    }
+    var prev = btn("prev", "Предыдущий экран", "M15 5l-7 7 7 7"), next = btn("next", "Следующий экран", "M9 5l7 7-7 7");
+    var count = document.createElement("span");
+    count.className = "zoom-n"; count.setAttribute("aria-hidden", "true");
+    zoom.appendChild(count);
+    function show(i) {
+      cur = Math.max(0, Math.min(shots.length - 1, i));
+      var b = shots[cur], img = $("img", b), tg = $(".tgf", b);
+      if (frame) { zoom.removeChild(frame); frame = null; }
+      big.hidden = !!tg;
+      if (tg) { // переписку показываем вместе с дорисованным окном Telegram
+        frame = tg.cloneNode(true);
+        zoom.insertBefore(frame, big);
+      } else {
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        big.width = img.naturalWidth || img.width; big.height = img.naturalHeight || img.height;
+      }
+      prev.disabled = cur === 0;
+      next.disabled = cur === shots.length - 1;
+      count.textContent = (cur + 1) + " / " + shots.length;
+    }
+    shots.forEach(function (b, i) {
       b.addEventListener("click", function () {
-        var img = $("img", b), tg = $(".tgf", b);
-        if (frame) { frame.parentNode.removeChild(frame); frame = null; }
-        big.hidden = !!tg;
-        if (tg) { // скриншот в дорисованном окне Telegram показываем вместе с окном
-          frame = tg.cloneNode(true);
-          zoom.appendChild(frame);
-        } else {
-          big.src = img.currentSrc || img.src;
-          big.alt = img.alt;
-        }
+        show(i);
         zoom.showModal();
         root.classList.add("modal-open");
       });
     });
+    prev.addEventListener("click", function () { show(cur - 1); });
+    next.addEventListener("click", function () { show(cur + 1); });
+    zoom.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(cur - 1);
+      if (e.key === "ArrowRight") show(cur + 1);
+    });
+    var x0 = null; // листание пальцем
+    zoom.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    zoom.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
     $(".modal-x", zoom).addEventListener("click", function () { zoom.close(); });
     zoom.addEventListener("close", function () { root.classList.toggle("modal-open", false); });
-    zoom.addEventListener("click", function (e) { // клик мимо картинки, по затемнению
-      var r = zoom.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) zoom.close();
-    });
+    zoom.addEventListener("click", function (e) { if (e.target === zoom) zoom.close(); }); // клик по затемнению
   })();
 
   /* ===== Шаги после заявки загораются по прокрутке =====
@@ -98,61 +128,110 @@
     });
   })();
 
-  /* ===== Цена: ползунок «часов в неделю на рутину» → часы и рабочие дни за год =====
-     Часы × 52 недели, дни = часы за год / 8. Денег не считаем.
-     Год — 12 месяцев по 21 рабочему дню; оранжевым закрашены дни, которые уходят руками.
-     Когда карточка впервые попадает в кадр, ползунок сам проезжает от 1 до значения по умолчанию. */
+  /* ===== Цена: расчёт потерь в рублях =====
+     Две вкладки. «Ручная работа»: часы в неделю × цена часа × 4 недели; рядом год из 12 месяцев
+     по 21 рабочему дню, оранжевым — дни, которые уходят руками (часы × 52 / 8).
+     «Заявки без ответа»: обращения × (покупают из десяти / 10) × средний чек; точки — обращения,
+     оранжевые — те, что стали бы покупками. Год в рублях — месяц × 12.
+     У каждого числа ползунок и поле: в поле можно ввести число больше, чем даёт ползунок.
+     Стартовые числа — пример. Когда карточка впервые попадает в кадр, ползунок часов сам едет от 1 до 6. */
   (function () {
-    var inp = $("#hrs"), yr = $("#yr");
-    if (!inp) return;
-    var hOut = $("#hrsOut"), hUnit = $("#hrsUnit"), yOut = $("#yrOut"), yUnit = $("#yrUnit"), dOut = $("#dayOut");
-    var min = +inp.min, max = +inp.max, start = +inp.value;
-    var shown = start * 52, tween = 0, touched = false, dayEls = [], prevDays = 0;
+    var box = $("#calc");
+    if (!box) return;
+    var tabs = $$("[role=tab]", box), panes = $$(".calc-pane", box);
+    var mo = $("#moOut"), unit = $("#moUnit"), sub = $("#yrOut"), yr = $("#yr"), dots = $("#ldots");
+    var v = {}, F = {}, shown = 0, tween = 0, active = 0, touched = false, dayEls = [], dotEls = [], prevDays = 0, i;
 
     ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"].forEach(function (m) {
-      var mo = document.createElement("div"), d = document.createElement("div"), s = document.createElement("small");
-      mo.className = "mo"; d.className = "mo-d"; s.textContent = m;
-      for (var i = 0; i < 21; i++) { var c = document.createElement("i"); d.appendChild(c); dayEls.push(c); }
-      mo.appendChild(d); mo.appendChild(s); yr.appendChild(mo);
+      var mEl = document.createElement("div"), d = document.createElement("div"), s = document.createElement("small");
+      mEl.className = "mo"; d.className = "mo-d"; s.textContent = m;
+      for (var j = 0; j < 21; j++) { var c = document.createElement("i"); d.appendChild(c); dayEls.push(c); }
+      mEl.appendChild(d); mEl.appendChild(s); yr.appendChild(mEl);
     });
-    function year(days) {
-      var n = Math.min(days, dayEls.length);
-      dayEls.forEach(function (el, i) {
-        el.style.setProperty("--k", Math.min(40, Math.abs(i - prevDays)));
-        el.classList.toggle("on", i < n);
-      });
-      prevDays = n;
-    }
-    function plural(n, forms) { // 1 час, 2 часа, 5 часов
+    for (i = 0; i < 90; i++) { var dot = document.createElement("i"); dots.appendChild(dot); dotEls.push(dot); }
+
+    function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0"); }
+    function plural(n, forms) { // 1 день, 2 дня, 5 дней
       var a = n % 10, b = n % 100;
       if (a === 1 && b !== 11) return forms[0];
       if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return forms[1];
       return forms[2];
     }
-    function render(v, instant) {
-      var y = v * 52, days = Math.round(y / 8);
-      inp.style.setProperty("--f", ((v - min) / (max - min)).toFixed(4));
-      hOut.textContent = v;
-      hUnit.textContent = plural(v, ["час", "часа", "часов"]) + " в неделю";
-      yUnit.textContent = plural(y, ["час", "часа", "часов"]) + " в год";
-      dOut.textContent = "это " + days + " " + plural(days, ["рабочий день", "рабочих дня", "рабочих дней"]);
-      year(days);
+    function year(days) {
+      var n = Math.min(days, dayEls.length);
+      dayEls.forEach(function (el, k) {
+        el.style.setProperty("--k", Math.min(40, Math.abs(k - prevDays)));
+        el.classList.toggle("on", k < n);
+      });
+      prevDays = n;
+    }
+    function render(instant) {
+      var m, line;
+      if (active === 0) {
+        var days = Math.round(v.hrs * 52 / 8);
+        m = v.hrs * v.rate * 4;
+        year(days);
+        unit.textContent = "₽ в месяц уходит на ручную работу";
+        line = fmt(m * 12) + " ₽ в год · это " + fmt(days) + " " + plural(days, ["рабочий день", "рабочих дня", "рабочих дней"]);
+      } else {
+        var count = Math.min(v.n, dotEls.length), lost = Math.round(count * v.buy / 10);
+        m = v.n * v.buy / 10 * v.check;
+        dotEls.forEach(function (el, k) { el.hidden = k >= count; el.classList.toggle("on", k < lost); });
+        unit.textContent = "₽ в месяц проходит мимо";
+        line = fmt(m * 12) + " ₽ в год";
+      }
+      sub.textContent = line;
       cancelAnimationFrame(tween);
-      if (instant || reduce) { shown = y; yOut.textContent = y; return; }
+      if (instant || reduce) { shown = m; mo.textContent = fmt(m); return; }
       var from = shown, t0 = performance.now();
       (function frame(now) {
-        var p = Math.min(1, (now - t0) / 320);
-        shown = Math.round(from + (y - from) * (1 - Math.pow(1 - p, 3)));
-        yOut.textContent = shown;
-        if (p < 1) tween = requestAnimationFrame(frame);
+        var k = Math.min(1, (now - t0) / 320);
+        shown = from + (m - from) * (1 - Math.pow(1 - k, 3));
+        mo.textContent = fmt(shown);
+        if (k < 1) tween = requestAnimationFrame(frame);
       })(t0);
     }
-    inp.addEventListener("input", function () { touched = true; render(+inp.value); });
-    inp.addEventListener("pointerdown", function () { touched = true; });
-    render(start, true);
+    $$(".cf", box).forEach(function (cf) {
+      var r = $("input[type=range]", cf), n = $(".cf-num", cf), key = r.dataset.f;
+      var min = +r.min, max = +r.max, hard = +n.dataset.max;
+      function set(x, from) {
+        var c = Math.max(min, Math.min(max, x));
+        v[key] = x;
+        if (from !== "r") r.value = c;
+        r.style.setProperty("--f", ((c - min) / (max - min)).toFixed(4));
+        if (from !== "n") n.value = fmt(x);
+      }
+      F[key] = { set: set, min: min };
+      set(+r.value);
+      r.addEventListener("input", function () { touched = true; set(+r.value, "r"); render(); });
+      r.addEventListener("pointerdown", function () { touched = true; });
+      n.addEventListener("focus", function () { touched = true; n.select(); });
+      n.addEventListener("input", function () {
+        var d = n.value.replace(/\D/g, ""), x = d === "" ? 0 : Math.min(+d, hard);
+        n.value = d === "" ? "" : fmt(x);
+        set(x, "n"); render();
+      });
+      n.addEventListener("blur", function () { set(Math.max(min, v[key])); render(); });
+    });
+    function pick(k, focus) {
+      active = k;
+      tabs.forEach(function (t, j) { t.setAttribute("aria-selected", j === k ? "true" : "false"); t.tabIndex = j === k ? 0 : -1; });
+      panes.forEach(function (p, j) { p.hidden = j !== k; });
+      if (focus) tabs[k].focus();
+      render(true);
+      if (IV.relayout) IV.relayout();
+    }
+    tabs.forEach(function (t, k) {
+      t.addEventListener("click", function () { touched = true; pick(k); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); touched = true; pick((k + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length, true); }
+      });
+    });
+    pick(0);
 
     if (reduce || !("IntersectionObserver" in window)) return;
-    inp.value = min; render(min, true); // до показа стоит на единице
+    var start = v.hrs, hrs = F.hrs;
+    hrs.set(hrs.min); render(true); // до показа стоит на единице
     var io = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
@@ -162,13 +241,13 @@
         (function frame(now) {
           if (touched) return;
           var p = Math.min(1, (now - t0) / 1200);
-          var v = Math.round(min + (start - min) * (1 - Math.pow(1 - p, 3)));
-          if (v !== last) { last = v; inp.value = v; render(v, true); }
+          var x = Math.round(hrs.min + (start - hrs.min) * (1 - Math.pow(1 - p, 3)));
+          if (x !== last) { last = x; hrs.set(x); render(true); }
           if (p < 1) requestAnimationFrame(frame);
         })(t0);
       }, 500);
-    }, { threshold: 0.6 });
-    io.observe(inp);
+    }, { threshold: 0.4 });
+    io.observe(yr);
   })();
 
   /* ===== Демо-чат-бот =====
