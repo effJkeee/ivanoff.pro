@@ -190,6 +190,22 @@ h2 { font-size: clamp(34px, 5vw, 72px); line-height: 1.04; }
 .hx-tag.fix { position: absolute; right: 0; background: var(--accent); }
 .still .hx-tag:not(.fix) { visibility: hidden; }
 .still .hx-dot { background: var(--accent); }
+/* блок 2: те же окна, что на первом экране, только «до»: в белой площадке без тени, потери остаются оранжевыми */
+.kviz .hx-win { box-shadow: none; border: 1px solid var(--line); }
+.kviz .hx-bb { font-size: 1.15em; }
+.kviz .hx-bb.late { background: var(--ink); }
+.kviz .m1 { padding: 1.7em; }
+.kviz .m1 .hx-h { padding: .85em 1.3em; }
+.kviz .m1 .hx-b { gap: .5em; padding: .9em 1.2em 1.1em; }
+.kviz .m1 .hx-bb { font-size: 1.08em; padding: .6em .95em; max-width: 92%; }
+.kviz .m1 .hx-day { font-size: .92em; }
+.kviz .hx-rq { padding: 0 1.2em; gap: .7em; }
+.kviz .hx-t { font-size: 1.12em; }
+.kviz .hx-rq.miss .hx-t { color: var(--loss); }
+.hx-foot { padding: .9em 1.2em 1em; border-top: 1px solid var(--line); font-size: 1.05em; font-weight: 500; color: var(--loss); }
+.still .kviz .hx-rq.miss { --m: 1; }
+.still .kviz .hx-tag { visibility: visible; }
+.still .kviz .hx-rq:not(.miss) .hx-dot { background: var(--accent); }
 .time { align-self: center; font: 600 4.6em/1 var(--disp); letter-spacing: -.04em; color: var(--ink); }
 .msg { width: 100%; background: #fff; border-radius: 1.8em 1.8em 1.8em .5em; padding: 1.5em 1.6em; display: grid; gap: 1.05em; box-shadow: 0 1em 2.4em -1em rgba(0, 0, 0, .2); }
 .msg-h { display: flex; align-items: center; gap: .6em; font-weight: 600; font-size: 1.1em; }

@@ -163,43 +163,50 @@
     snapZone(tl, 8.8, 8.45, 0, 0, "#pain");
   })();
 
-  /* ===== Блок 2: три места, где уходят деньги; у каждого своя картинка (с 31.12.2026) ===== */
+  /* ===== Блок 2: три места, где уходят деньги; у каждого своя картинка с живым текстом (с 31.12.2026) ===== */
   (function () {
-    var li = $$("#fails li"), kFeed = $(".kviz .k4"), kTbl = $(".kviz .k1"), kRep = $(".kviz .k2");
+    var li = $$("#fails li"), m1 = $(".kviz .m1"), m2 = $(".kviz .m2"), m3 = $(".kviz .m3");
     var tl = scene({ trigger: ".pain-track", start: "top 45%", end: "bottom bottom", scrub: .6, invalidateOnRefresh: true });
     function focus(i, at) {
       tl.to(li[i], { color: INK, "--o": 1, duration: .45 }, at);
       if (i) tl.to(li[i - 1], { color: MUTE, duration: .45 }, at);
     }
-    // 1: сообщение клиента в 23:40 уезжает вверх под новыми и гаснет
-    var feed = $(".feed", kFeed), task = $(".fb.task", kFeed), rest = $$(".fb:not(.task)", kFeed);
-    inn(tl, kFeed, 0); focus(0, .1);
-    tl.fromTo(feed, { y: function () { return feed.offsetHeight - task.offsetHeight; } }, { y: 0, duration: 1.8, ease: "none" }, .3)
-      .from(rest, { opacity: 0, scale: .9, duration: .3, stagger: .32 }, .4)
-      .to(task, { opacity: .22, scale: .94, transformOrigin: "0% 50%", duration: .9 }, 1.3);
-    out(tl, kFeed, 2.7);
-    // 2: заявки переносят в таблицу руками; последняя строка остаётся пустой — эту не перенесли
-    var rows = $$(".tr:not(.th)", kTbl), cur = $(".cur", kTbl), week = $$(".week span", kTbl), last = rows[rows.length - 1];
-    inn(tl, kTbl, 3); focus(1, 3.1);
-    tl.set(cur, { x: function () { return rows[0].offsetLeft + 10; }, y: function () { return rows[0].offsetTop + 10; } }, 0)
-      .set($$("b", last), { scaleX: 0 }, 0);
-    rows.slice(0, -1).forEach(function (r, i) {
-      var at = 3.5 + i * .5;
-      tl.to(cur, { x: function () { return r.offsetWidth * .1; }, y: function () { return r.offsetTop + r.offsetHeight * .4; }, duration: .15, ease: "power1.inOut" }, at)
-        .to(cur, { x: function () { return r.offsetWidth * .86; }, duration: .35, ease: "none" }, at + .15)
-        .from($$("b", r), { scaleX: 0, duration: .12, stagger: .085, ease: "none" }, at + .15);
-    });
-    tl.to(week, { backgroundColor: INK, color: "#fff", duration: .15, stagger: .2 }, 3.5)
-      .to(cur, { opacity: 0, duration: .25 }, 5.05)
-      .to($$("i", last), { backgroundColor: "#FFE4DC", boxShadow: "inset 0 0 0 .12em " + LOSS, duration: .35, stagger: .05 }, 5.1);
-    out(tl, kTbl, 5.9);
-    // 3: три отчёта и итог не сходятся
-    inn(tl, kRep, 6.2); focus(2, 6.3);
-    tl.from($$(".rep", kRep), { y: -24, opacity: 0, duration: .4, stagger: .12 }, 6.4)
-      .from($$(".wires path", kRep), { opacity: 0, duration: .35, stagger: .15 }, 7)
-      .from($(".acct", kRep), { y: 24, opacity: 0, duration: .4 }, 7.4)
-      .from($(".neq", kRep), { scale: 0, duration: .45, ease: "back.out(2.6)" }, 7.95)
-      .to($(".acct .bar", kRep), { backgroundColor: LOSS, duration: .3 }, 8.05);
+    function pop(el, at, origin) {
+      tl.from(el, { scale: .85, y: 16, opacity: 0, transformOrigin: origin, duration: .4, ease: "back.out(1.5)" }, at);
+    }
+    // 1: клиент пишет ночью, ответ приходит утром, клиент уже ушёл
+    var bb = $$(".hx-bb", m1), days = $$(".hx-day", m1);
+    inn(tl, m1, 0); focus(0, .1);
+    tl.from(days[0], { scale: .7, opacity: 0, duration: .3, ease: "back.out(1.8)" }, .25);
+    pop(bb[0], .45, "100% 100%");
+    tl.from(days[1], { scale: .7, opacity: 0, duration: .3, ease: "back.out(1.8)" }, 1.15);
+    pop(bb[1], 1.4, "0% 100%");
+    pop(bb[2], 1.9, "100% 100%");
+    out(tl, m1, 2.7);
+    // 2: заявки переносят в программу по одной, одна так и осталась в чате
+    function list(p, at, step) {
+      var rqs = $$(".hx-rq", p);
+      tl.from(rqs, { x: -24, opacity: 0, duration: .3, stagger: .07 }, at);
+      rqs.forEach(function (r, i) {
+        var t = at + .5 + i * step;
+        if (r.classList.contains("miss")) {
+          tl.to(r, { "--m": 1, duration: .3 }, t)
+            .from($(".hx-tag", r), { scale: 0, opacity: 0, transformOrigin: "100% 50%", duration: .35, ease: "back.out(2.2)" }, t + .05);
+        } else {
+          tl.to($(".hx-dot", r), { backgroundColor: ACCENT, duration: .25 }, t)
+            .from($(".hx-s", r), { opacity: 0, x: 10, duration: .25 }, t);
+        }
+      });
+      return at + .5 + rqs.length * step;
+    }
+    inn(tl, m2, 3); focus(1, 3.1);
+    var t2 = list(m2, 3.15, .28);
+    tl.to($(".hx-cnt", m2), { backgroundColor: LOSS, color: "#fff", duration: .3 }, t2)
+      .from($(".hx-foot", m2), { opacity: 0, y: 10, duration: .35 }, t2 + .15);
+    out(tl, m2, 5.9);
+    // 3: сводка за месяц: продано и пришло не сходятся, причины видны только теперь
+    inn(tl, m3, 6.2); focus(2, 6.3);
+    list(m3, 6.35, .38);
     // итог: все три вместе
     tl.to(li, { color: INK, duration: .5 }, 8.9)
       .to({}, { duration: .8 }, 9.1);

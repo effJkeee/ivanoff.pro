@@ -18,7 +18,7 @@
 <!-- шрифт логотипа Gugi: грузятся только буквы надписи IVANOFF.PRO -->
 <link href="https://fonts.googleapis.com/css2?family=Gugi&text=IVANOFF.PRO&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/site.css?v=3116">
+<link rel="stylesheet" href="css/site.css?v=3118">
 
 <!-- Счётчики: Яндекс Метрика, Google Tag Manager, Meta Pixel. Коды прислал Евгений 22.11.2026.
      С 10.12.2026 они грузятся только на самом сайте: локальные проверки в статистику не попадают -->
@@ -194,39 +194,43 @@ fbq('track', 'PageView');
    </ul>
   </div>
   <div class="pviz kviz" aria-hidden="true" data-deco>
-   <!-- 1: сообщение клиента в 23:40 тонет в ленте -->
-   <div class="pv k4">
-    <div class="feed">
-     <div class="fb task"><b>23:40</b><i class="bar" style="--w:70%"></i></div>
-     <div class="fb"><i class="bar" style="--w:80%"></i><i class="bar" style="--w:46%"></i></div>
-     <div class="fb me"><i class="bar" style="--w:60%"></i></div>
-     <div class="fb"><i class="bar" style="--w:72%"></i></div>
-     <div class="fb me"><i class="bar" style="--w:84%"></i><i class="bar" style="--w:40%"></i></div>
-     <div class="fb"><i class="bar" style="--w:56%"></i></div>
+   <!-- 1: клиент написал в 23:40, ответ пришёл утром — он уже записался в другое место -->
+   <div class="pv hx m1">
+    <div class="hx-win">
+     <div class="hx-h"><span class="chat-ava"><svg viewBox="0 0 24 24"><path d="M20.5 4.2 3.6 10.7c-.9.4-.9 1.1-.2 1.3l4.3 1.4 1.7 5.1c.2.6.4.8.8.8s.6-.2.9-.5l2.1-2 4.3 3.2c.8.4 1.4.2 1.6-.7l2.8-13.4c.3-1.2-.4-1.7-1.4-1.3z"/></svg></span><span><b>Ваша компания</b><small>был в сети в 19:05</small></span></div>
+     <div class="hx-b">
+      <span class="hx-day">Сегодня, 23:40</span>
+      <div class="hx-bb out">Можно записаться на завтра?<time>23:40</time></div>
+      <span class="hx-day d2">Завтра, 9:15</span>
+      <div class="hx-bb in">Доброе утро! Есть время в 11:00.<time>9:15</time></div>
+      <div class="hx-bb out late">Спасибо, уже записался в другом месте.<time>9:20</time></div>
+     </div>
     </div>
    </div>
-   <!-- 2: заявки из чата переносят в таблицу руками, последняя строка остаётся пустой -->
-   <div class="pv k1">
-    <div class="tbl">
-     <div class="tr th"><i></i><i></i><i></i><i></i></div>
-     <div class="tr"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-     <div class="tr"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-     <div class="tr"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-     <div class="tr"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-     <svg class="cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg>
+   <!-- 2: заявки перенесли в программу, одна осталась в чате -->
+   <div class="pv hx m2">
+    <div class="hx-win">
+     <div class="hx-h"><span><b>Заявки в программе</b><small>за сегодня</small></span><span class="hx-cnt">3 из 4</span></div>
+     <div class="hx-list">
+      <div class="hx-rq"><i class="hx-dot"></i><span class="hx-t">Запись на завтра</span><span class="hx-s">перенесли</span></div>
+      <div class="hx-rq"><i class="hx-dot"></i><span class="hx-t">Заказ на пятницу</span><span class="hx-s">перенесли</span></div>
+      <div class="hx-rq miss"><i class="hx-dot"></i><span class="hx-t">Заявка из чата</span><span class="hx-tags"><span class="hx-tag">осталась в чате</span></span></div>
+      <div class="hx-rq"><i class="hx-dot"></i><span class="hx-t">Перенос встречи</span><span class="hx-s">перенесли</span></div>
+     </div>
+     <div class="hx-foot">Никто не перезвонил, счёт не выставлен</div>
     </div>
-    <div class="week"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
    </div>
-   <!-- 3: три программы не сходятся с итогом -->
-   <div class="pv k2">
-    <div class="reps">
-     <div class="rep"><small>Касса</small><i class="bar dark" style="--w:60%"></i></div>
-     <div class="rep"><small>CRM</small><i class="bar dark" style="--w:72%"></i></div>
-     <div class="rep"><small>Банк</small><i class="bar dark" style="--w:48%"></i></div>
+   <!-- 3: сводку за месяц собрали через неделю — и только тогда увидели, что не сошлось -->
+   <div class="pv hx m3">
+    <div class="hx-win">
+     <div class="hx-h"><span><b>Сводка за месяц</b><small>собрали через неделю</small></span></div>
+     <div class="hx-list">
+      <div class="hx-rq"><i class="hx-dot"></i><span class="hx-t">Продано</span><span class="hx-s">486 200 ₽</span></div>
+      <div class="hx-rq"><i class="hx-dot"></i><span class="hx-t">Пришло на счёт</span><span class="hx-s">471 400 ₽</span></div>
+      <div class="hx-rq miss"><i class="hx-dot"></i><span class="hx-t">Оплата не дошла</span><span class="hx-tags"><span class="hx-tag">−14 800 ₽</span></span></div>
+      <div class="hx-rq miss"><i class="hx-dot"></i><span class="hx-t">Платёж прошёл дважды</span><span class="hx-tags"><span class="hx-tag">−9 000 ₽</span></span></div>
+     </div>
     </div>
-    <svg class="wires" viewBox="0 0 300 110" preserveAspectRatio="none"><path pathLength="1" d="M50 0C50 62 150 48 150 110"/><path pathLength="1" d="M150 0V110"/><path pathLength="1" d="M250 0C250 62 150 48 150 110"/></svg>
-    <span class="neq">≠</span>
-    <div class="acct"><small>Итог за вчера</small><i class="bar dark" style="--w:52%"></i></div>
    </div>
   </div>
  </div></div></div>
@@ -734,9 +738,9 @@ fbq('track', 'PageView');
 
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/engine.js?v=3116" defer></script>
+<script src="js/engine.js?v=3118" defer></script>
 <script src="js/lead.js" defer></script>
-<script src="js/blocks.js?v=3116" defer></script>
-<script src="js/scenes.js?v=3116" defer></script>
+<script src="js/blocks.js?v=3118" defer></script>
+<script src="js/scenes.js?v=3118" defer></script>
 </body>
 </html>
