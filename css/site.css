@@ -844,6 +844,8 @@ main { background: var(--alt); }
 .lv-big { font: 600 2em/1 var(--disp); letter-spacing: -.04em; white-space: nowrap; }
 .lv-kv { display: flex; justify-content: space-between; gap: 1em; width: 100%; padding: .5em 0; border-bottom: 1px solid var(--line); }
 .lv-kv span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
+.lv-cap { font-size: .85em; font-weight: 500; color: var(--soft); }
+.lv-kv { align-items: center; }
 .nd { width: 3.6em; height: 3.6em; border-radius: 1.05em; background: #fff; display: grid; place-items: center; box-shadow: 0 .5em 1.2em -.5em rgba(0, 0, 0, .2); }
 .nd.rnd { border-radius: 50%; }
 .nd.ac { background: var(--accent); color: #fff; }
@@ -1241,3 +1243,29 @@ span.okb .ico { width: 1.2em; height: 1.2em; stroke-width: 2.4; }
   .kase-g { grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: start; }
   .kase-r { padding: 36px 34px 38px; border-radius: 40px; }
 }
+
+/* ===== 31.12.2026: слова вместо полосок в цепочке кейса 1 и в схеме доверия ===== */
+.chain .mini.lv .mini-in { width: 100%; max-width: none; height: 7.6em; padding: .7em .95em; gap: .4em; font-size: min(12px, 5.55cqw); }
+.chain .mini.lv .lv-kv { padding: .3em 0; }
+.chain .mini.lv .lv-kv:last-child { border-bottom: 0; }
+.chain .mini.lv .lv-btn { padding: .55em .3em; }
+.tn .bar.tx { width: 100%; height: auto; background: none; border-radius: 0; display: flex; justify-content: space-between; gap: .5em; font: 500 .78em/1.2 var(--text); font-style: normal; color: var(--ink); white-space: nowrap; }
+.tn .bar.tx b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tn .t-bars .bar.tx.hid { color: var(--mute); background: none; text-decoration: line-through; }
+.t-ret span { font: 600 .82em/1 var(--text); }
+/* слова вместо полосок в гарантиях и в схеме «два пути задачи» */
+.ps:has(.ps-t) { align-content: center; gap: .35em; }
+.ps:has(.ps-t) small { margin-bottom: .2em; }
+.ps-t { font: 600 .88em/1.25 var(--text); color: var(--ink); }
+.ps-t.s { font-weight: 400; color: var(--soft); }
+.nl { translate: -50% 0; font-size: .85em; font-weight: 500; color: var(--soft); white-space: nowrap; }
+.msg3.tx, .msg3.tx.m1 { display: block; width: auto; padding: .5em .75em; translate: -50% 0; font: 600 .8em/1 var(--text); white-space: nowrap; }
+.msg3.tx.m1 { color: var(--loss); }
+/* шаги после заявки: слова вместо полосок */
+.v-m span b { font: 600 1em/1 var(--text); }
+.v-m span small { font-size: .9em; line-height: 1.2; color: var(--soft); white-space: nowrap; }
+.v-m span { gap: .35em; }
+.v-a.tx { width: auto; display: flex; align-items: center; padding: 0 .95em; font-size: .95em; font-weight: 500; white-space: nowrap; }
+.v-r .bar.tx { width: auto; height: auto; background: none; border-radius: 0; font: 500 1em/1.1 var(--text); font-style: normal; color: var(--ink); transform: none; opacity: 0; transition: opacity .5s var(--ease); }
+.st.on .v-r .bar.tx, .still .v-r .bar.tx { opacity: 1; }
+.v-m { left: 50%; translate: -50% 0; }

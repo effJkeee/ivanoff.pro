@@ -455,12 +455,12 @@
     // было: нейросеть сама лезет в данные и стирает их
     tl.fromTo([data, nn], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .5, stagger: .15 }, 0);
     draw(".l-bad", .8, .7);
-    tl.fromTo(rows, { scaleX: 1 }, { scaleX: 0, duration: .3, stagger: .2, ease: "power1.in" }, 1.5)
+    tl.fromTo(rows, { opacity: 1 }, { opacity: .15, duration: .3, stagger: .2, ease: "power1.in" }, 1.5)
       .fromTo(data, { borderColor: LINE }, { borderColor: LOSS, duration: .3 }, 1.5);
     // здесь: между данными и нейросетью стоит программа
     tl.to(q(".l-bad"), { opacity: 0, duration: .3 }, 3)
       .to(data, { borderColor: LINE, duration: .3 }, 3.1)
-      .to(rows, { scaleX: 1, duration: .3, stagger: .1 }, 3.2);
+      .to(rows, { opacity: 1, duration: .3, stagger: .1 }, 3.2);
     pop(prog, 3.6); draw(".l-in", 4.1); draw(".l-read", 4.6);
     tl.fromTo(q(".t-sub"), { opacity: 0 }, { opacity: 1, duration: .3 }, 5);
     // 1: число считает программа, нейросеть получает его готовым
@@ -479,7 +479,7 @@
     pop(btn, 10.4);
     tl.to(btn, { scale: .9, duration: .15 }, 10.95).to(btn, { scale: 1, duration: .2 }, 11.1);
     draw(".l-do", 11.15, .4);
-    tl.fromTo(rows[1], { backgroundColor: INK }, { backgroundColor: ACCENT, duration: .3 }, 11.6);
+    tl.fromTo(rows[1], { color: INK }, { color: ACCENT, duration: .3 }, 11.6);
     // 4: удалённое лежит в корзине и возвращается
     pop(bin, 12.6); draw(".l-bin", 13, .6);
     tl.fromTo(rows[2], { opacity: 1 }, { opacity: .22, duration: .3 }, 13.2)
@@ -487,7 +487,7 @@
       .to(rows[2], { opacity: 1, duration: .3 }, 14.1);
     // 5: у сотрудника свой срез
     pop(staff, 14.8); draw(".l-staff", 15.2, .6);
-    tl.fromTo($$(".t-bars .bar", staff), { scaleX: 0 }, { scaleX: 1, transformOrigin: "0% 50%", duration: .3, stagger: .15 }, 15.7)
+    tl.fromTo($$(".t-bars .bar", staff), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .3, stagger: .15 }, 15.7)
       .to({}, { duration: .5 }, 16.4);
     // 6: клиенту нейросеть отвечает только по материалам; чего не нашла — передаёт человеку
     tl.fromTo(nn, { boxShadow: "0 0 0 0em rgba(10,108,255,0)" }, { boxShadow: "0 0 0 .35em rgba(10,108,255,.35)", duration: .3 }, 17)
