@@ -321,16 +321,13 @@
     });
   })();
 
-  /* ===== Пример: два диалога. Кнопка-вкладка показывает свой диалог и карточки с главным ===== */
+  /* ===== Пример: два диалога подряд, без вкладок (убраны 31.12.2026) ===== */
   (function () {
-    var scene = $("#dlg"), list = $("#dlgs");
-    if (!scene || !list) return;
-    var items = $$(".it", list);
+    var scene = $("#dlg");
+    if (!scene) return;
     function show(i) {
       $$("[data-d]", scene).forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-d") === String(i)); });
-      items.forEach(function (it, k) { it.classList.toggle("done", k === i); });
     }
-    items.forEach(function (it, i) { $("button", it).addEventListener("click", function () { if (IV.dlgGo) IV.dlgGo(i); else show(i); }); });
     show(0);
     IV.dlgShow = show; // на широком экране диалоги ведёт прокрутка (scenes.js)
   })();

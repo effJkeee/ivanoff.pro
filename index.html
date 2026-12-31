@@ -18,7 +18,7 @@
 <!-- шрифт логотипа Gugi: грузятся только буквы надписи IVANOFF.PRO -->
 <link href="https://fonts.googleapis.com/css2?family=Gugi&text=IVANOFF.PRO&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/site.css?v=3123">
+<link rel="stylesheet" href="css/site.css?v=3131">
 
 <!-- Счётчики: Яндекс Метрика, Google Tag Manager, Meta Pixel. Коды прислал Евгений 22.11.2026.
      С 10.12.2026 они грузятся только на самом сайте: локальные проверки в статистику не попадают -->
@@ -330,16 +330,68 @@ fbq('track', 'PageView');
  </div>
 </section>
 
-<!-- Блок 3а. Что я делаю: список услуг. Класс caps-blk оставлен: к нему докручивается переход из демо -->
+<!-- Блок 3а. Что я делаю: шесть услуг с живыми окнами и фактом из кейса (пересобран 31.12.2026). Класс caps-blk оставлен: к нему докручивается переход из демо -->
 <section class="sheet caps-blk alt pad" id="services"><div class="wrap">
  <h2 data-split>Что я делаю</h2>
+ <p class="svc-lead" data-rv>Шесть вещей, которые собираю сам — от экрана до начинки. У каждой написано, какую потерю она закрывает.</p>
  <div class="svc6">
-  <div class="s6" data-rv><span class="s6-i" aria-hidden="true"><svg class="ico"><use href="#i-globe"/></svg></span><h3>Веб-сервисы и внутренние системы</h3><p>Панель владельца, учёт под ваш процесс, кабинет для клиентов или учеников. Подключаю данные из программ и сервисов, которыми вы уже пользуетесь.</p></div>
-  <div class="s6" data-rv><span class="s6-i" aria-hidden="true"><svg class="ico"><use href="#i-tg"/></svg></span><h3>Telegram-боты</h3><p>Под любую задачу.</p></div>
-  <div class="s6" data-rv><span class="s6-i" aria-hidden="true"><svg class="ico"><use href="#i-table"/></svg></span><h3>Telegram mini apps</h3><p>Приложение внутри Telegram под любую задачу.</p></div>
-  <div class="s6" data-rv><span class="s6-i" aria-hidden="true"><svg class="ico"><use href="#i-gear"/></svg></span><h3>Автоматизация и связка программ</h3><p>CRM, сайт, таблицы, оплаты и банки обновляют друг друга сами — в том числе программы, у которых нет официального API.</p></div>
-  <div class="s6" data-rv><span class="s6-i" aria-hidden="true"><svg class="ico"><use href="#i-spark"/></svg></span><h3>AI-ассистент для владельца и команды</h3><p>Отвечает цифрами на вопросы о бизнесе, принимает голос и фото, ставит задачи, присылает сводку.</p></div>
-  <div class="s6" data-rv><span class="s6-i" aria-hidden="true"><svg class="ico"><use href="#i-doc"/></svg></span><h3>AI в ваших программах</h3><p>Нейросеть отвечает клиентам по вашим материалам, разбирает заявки, отзывы и документы, раз в неделю пишет, что изменилось.</p></div>
+  <article class="s6 w7" data-rv>
+   <div class="mini lv" aria-hidden="true" data-deco><div class="mini-in"><span class="lv-row"><span class="lv-chip on" data-a="pop@0">Владелец</span><span class="lv-chip off" data-a="pop@.12">Администратор</span><span class="lv-chip off" data-a="pop@.24">Клиент</span></span><span class="lv-kv" data-a="right@.5"><span>Заказы сегодня</span><span>12</span></span><span class="lv-kv" data-a="right@.7"><span>Пришло на счёт</span><span>38&nbsp;400&nbsp;₽</span></span><span class="lv-kv" data-a="right@.9"><span>Не сошлось</span><span class="lv-chip loss" data-a="pop@1.4">2 оплаты</span></span></div></div>
+   <div class="s6-t">
+    <small class="s6-k"><i></i>Закрывает: цифры свели через неделю</small>
+    <h3>Веб-сервисы и внутренние системы</h3>
+    <p>Панель владельца, учёт под ваш процесс, кабинет для клиентов или учеников. Данные приходят из ваших программ сами — сводить руками больше нечего.</p>
+   </div>
+  </article>
+  <article class="s6 w5" data-rv>
+   <div class="mini lv" aria-hidden="true" data-deco><div class="mini-in"><span class="lv-b out" data-a="up@0">Хочу записаться на завтра</span><span class="lv-b in" data-a="up@.5">Свободно <b>11:00</b> и <b>14:30</b>. Какое удобнее?</span><span class="lv-b out" data-a="up@1">11:00</span><span class="lv-row"><span class="lv-chip" data-a="pop@1.5">✓ Записал · напомню за 2 часа</span></span></div></div>
+   <div class="s6-t">
+    <small class="s6-k"><i></i>Закрывает: клиенту не ответили</small>
+    <h3>Telegram-боты</h3>
+    <p>Бот принимает заявку, записывает, напоминает и передаёт запись в вашу программу — в любое время, без администратора на связи.</p>
+   </div>
+  </article>
+  <article class="s6 w5" data-rv>
+   <div class="mini lv" aria-hidden="true" data-deco><div class="mini-in"><span class="lv-cap" data-a="fade@0">Выберите время</span><span class="lv-row"><span class="lv-btn" data-a="up@.2">10:00</span><span class="lv-btn yes" data-a="up@.3 p@.9">11:00</span><span class="lv-btn" data-a="up@.4">12:30</span></span><span class="lv-kv" data-a="right@1.2"><span>Стрижка</span><span>1&nbsp;800&nbsp;₽</span></span><span class="lv-row"><span class="lv-btn yes" data-a="up@1.5 p@1.9">Оплатить и записаться</span></span></div></div>
+   <div class="s6-t">
+    <small class="s6-k"><i></i>Закрывает: запись и оплату через переписку</small>
+    <h3>Telegram mini apps</h3>
+    <p>Экран внутри Telegram: клиент сам выбирает время, платит и видит свои записи. Ставить ничего не нужно — Telegram у него уже есть.</p>
+   </div>
+  </article>
+  <article class="s6 w7" data-rv>
+   <div class="mini lv" aria-hidden="true" data-deco><div class="mini-in"><span class="lv-kv" data-a="right@0"><span>Оплата на сайте</span><span>2&nbsp;400&nbsp;₽ · 19:02</span></span><span class="lv-kv" data-a="right@.4"><span>CRM</span><span class="lv-chip" data-a="pop@.7">✓ записано 19:02</span></span><span class="lv-kv" data-a="right@.8"><span>Таблица учёта</span><span class="lv-chip" data-a="pop@1.1">✓ строка добавлена</span></span><span class="lv-kv" data-a="right@1.2"><span>Банк</span><span class="lv-chip" data-a="pop@1.5">✓ сошлось</span></span></div></div>
+   <div class="s6-t">
+    <small class="s6-k"><i></i>Закрывает: заявку не перенесли в учёт</small>
+    <h3>Автоматизация и связка программ</h3>
+    <p>CRM, сайт, таблицы, оплаты и банки обновляют друг друга сами. Подключаю и те программы, у которых нет официального API, — менять их не придётся.</p>
+   </div>
+  </article>
+  <article class="s6 w7" data-rv>
+   <div class="mini lv" aria-hidden="true" data-deco><div class="mini-in"><span class="lv-b out" data-a="up@0"><span class="lv-voice"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> 0:06</span><span class="lv-b in" data-a="up@.6">Поставил задачу администратору: <b>сверить кассу до пятницы</b>. Напомню в четверг.</span><span class="lv-row"><span class="lv-chip" data-a="pop@1.3">Задача у сотрудника</span></span></div></div>
+   <div class="s6-t">
+    <small class="s6-k"><i></i>Закрывает: цифры свели через неделю</small>
+    <h3>AI-ассистент для владельца и команды</h3>
+    <p>Спрашиваете в Telegram словами, голосом или фото — он отвечает цифрами из ваших программ, ставит задачи сотрудникам и утром присылает сводку.</p>
+   </div>
+  </article>
+  <article class="s6 w5" data-rv>
+   <div class="mini lv" aria-hidden="true" data-deco><div class="mini-in"><span class="lv-day" data-a="pop@0">Сводка за неделю</span><span class="lv-kv" data-a="right@.3"><span>Записи</span><span class="up">+12</span></span><span class="lv-kv" data-a="right@.5"><span>Отмены</span><span class="up">−5</span></span><span class="lv-b in" data-a="up@1"><b>Что делать:</b> добавить вечернюю группу в среду</span></div></div>
+   <div class="s6-t">
+    <small class="s6-k"><i></i>Закрывает: клиенту не ответили</small>
+    <h3>AI в ваших программах</h3>
+    <p>Нейросеть отвечает клиентам по вашим материалам — и ночью. Разбирает заявки, отзывы и документы, раз в неделю пишет, что изменилось.</p>
+   </div>
+  </article>
+ </div>
+ <div class="svc-sum" data-rv>
+  <div class="ss-h"><h3>В любой работе</h3><a class="btn" href="#form">Разобрать мою задачу <span class="ar"><svg><use href="#i-arrow"/></svg></span></a></div>
+  <ul>
+   <li><b>от 30&nbsp;000&nbsp;₽</b><span>одна задача — одно дело, которое сейчас делают руками</span></li>
+   <li><b>Половина до начала</b><span>остальное — когда принимаете этапы. Этапы и суммы видны в плане до оплаты</span></li>
+   <li><b>Всё оформлено на вас</b><span>сервер, код, доступы и аккаунты. Продолжить можно и без меня</span></li>
+   <li><b>7 дней после запуска</b><span>чиню бесплатно, если что-то сломалось</span></li>
+  </ul>
  </div>
 </div></section>
 
@@ -406,36 +458,41 @@ fbq('track', 'PageView');
     <p><b>С чем пришли.</b> Расходы записывали в таблицу руками, каждый день. Задачи команде уходили в чаты и там терялись.</p>
     <p><b>Что сделал.</b> Ассистент в Telegram понимает текст, голос и фото и отвечает на вопросы о деньгах цифрами из учёта.</p>
    </div>
-   <div class="kase-r" data-rv>
-    <h4>Что изменилось</h4>
-    <ul class="chg">
-     <li><b>На десятый день</b> разработки ассистент был у владельца в Telegram.</li>
-     <li><b>Расходы</b> — фразой или фото чека в Telegram.</li>
-     <li><b>Задачи</b> ставятся из Telegram голосом, исполнитель получает сообщение и напоминание.</li>
-     <li><b>Утро.</b> Одна сводка: задачи дня, итог месяца, что оплатить.</li>
-    </ul>
-   </div>
   </div>
+  <h4 class="a2-h" data-rv>Что изменилось</h4>
+  <ul class="a2">
+   <li class="a2-c hi" data-rv><span class="a2-tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 4.2 3.6 10.7c-.9.4-.9 1.1-.2 1.3l4.3 1.4 1.7 5.1c.2.6.4.8.8.8s.6-.2.9-.5l2.1-2 4.3 3.2c.8.4 1.4.2 1.6-.7l2.8-13.4c.3-1.2-.4-1.7-1.4-1.3z"/></svg></span><p><b>На десятый день</b> разработки ассистент был у владельца в Telegram.</p></li>
+   <li class="a2-c" data-rv><div class="mini lv" aria-hidden="true" data-deco><div class="mini-in"><span class="lv-b out" data-a="up@0">Такси до поставщика, 640&nbsp;₽</span><span class="lv-row"><span class="lv-chip" data-a="pop@.7">✓ Записал в расходы</span></span></div></div><p><b>Расходы</b> — фразой или фото чека в Telegram.</p></li>
+   <li class="a2-c" data-rv><div class="mini lv" aria-hidden="true" data-deco><div class="mini-in"><span class="lv-b out" data-a="up@0"><span class="lv-voice"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> 0:06</span><span class="lv-b in" data-a="up@.6"><b>Администратору:</b> сверить кассу до пятницы</span></div></div><p><b>Задачи</b> ставятся из Telegram голосом, исполнитель получает сообщение и напоминание.</p></li>
+   <li class="a2-c" data-rv><div class="mini lv" aria-hidden="true" data-deco><div class="mini-in"><span class="lv-day" data-a="pop@0">Сводка · 9:00</span><span class="lv-kv" data-a="right@.3"><span>Задач на сегодня</span><span>4</span></span><span class="lv-kv" data-a="right@.5"><span>Итог месяца</span><span>412&nbsp;600&nbsp;₽</span></span><span class="lv-kv" data-a="right@.7"><span>Оплатить</span><span>аренда</span></span></div></div><p><b>Утро.</b> Одна сводка: задачи дня, итог месяца, что оплатить.</p></li>
+  </ul>
  <div class="dlg-track"><div class="dlg-pin">
  <p class="cap dlg-cap">Так ассистент отвечает владельцу. Данные в примере условные.</p>
  <div class="scene wh chatscene dlg" id="dlg">
-  <ol class="qs tabs" id="dlgs">
-   <li class="it done"><button type="button"><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>По фото записей сотрудника нашёл ошибку в зарплате</span></button></li>
-   <li class="it"><button type="button"><svg class="chk" viewBox="0 0 28 28" aria-hidden="true"><circle class="c-base" cx="14" cy="14" r="12.25"/><circle class="c-ring" cx="14" cy="14" r="12.25" pathLength="100" transform="rotate(-90 14 14)"/><circle class="c-fill" cx="14" cy="14" r="13"/><path class="c-tick" d="M8.6 14.5l3.6 3.6 7.2-7.7" pathLength="100"/></svg><span>Нашёл в чеках, на чём можно заработать больше</span></button></li>
-  </ol>
-  <div class="dlg-grid">
+  <div class="ex on" data-d="0">
+   <p class="ex-h"><small>Пример 1 из 2</small><b>По фото записей сотрудника нашёл ошибку в зарплате</b></p>
+   <div class="dlg-grid">
     <div class="tgc">
      <div class="tgc-h"><span class="tgi"><svg viewBox="0 0 24 24"><path d="M20.5 4.2 3.6 10.7c-.9.4-.9 1.1-.2 1.3l4.3 1.4 1.7 5.1c.2.6.4.8.8.8s.6-.2.9-.5l2.1-2 4.3 3.2c.8.4 1.4.2 1.6-.7l2.8-13.4c.3-1.2-.4-1.7-1.4-1.3z"/></svg></span><div><b>Ассистент</b><small>бот</small></div></div>
      <div class="tgc-b">
-     <div class="dg on" data-d="0"><div class="bub out"><i class="att"></i><span class="q-t">У нас с сотрудником не сходится зарплата за вторую половину ноября. Вот скрин учёта самого сотрудника — сверь с CRM и найди ошибку.</span></div><div class="slot"><div class="bub in wait w1">Читаю документ<span class="dots"><i></i><i></i><i></i></span></div><div class="bub in wait w2">Думаю<span class="dots"><i></i><i></i><i></i></span></div><div class="bub in ans"><span class="ln" style="--n:0">Зарплата расходится на <b>3&nbsp;200&nbsp;₽</b>: в CRM 61&nbsp;900&nbsp;₽, в учёте сотрудника 58&nbsp;700&nbsp;₽.</span><span class="ln" style="--n:1">Причина одна: в его учёте нет вечерней смены 19 ноября. Остальные 11 смен совпадают.</span></div></div></div>
-     <div class="dg" data-d="1"><div class="bub out"><span class="q-t">Разбери продажи кофейни за прошлую неделю: что из выпечки покупали и как на этом заработать больше?</span></div><div class="slot"><div class="bub in wait w2">Думаю<span class="dots"><i></i><i></i><i></i></span></div><div class="bub in ans"><span class="ln" style="--n:0">Из выпечки чаще всего брали круассан с миндалём: <b>46&nbsp;штук</b> за неделю.</span><span class="ln" style="--n:1">31 из них купили вместе с авторским капучино — это самая частая пара в чеках.</span><span class="ln" style="--n:2">При этом 64 авторских капучино ушли без выпечки. Предлагайте к нему круассан на кассе.</span></div></div></div>
+     <div class="dg on" data-d="0"><div class="bub out"><span class="att" aria-hidden="true"><b>Мой учёт · ноябрь</b><i>17.11 вечер</i><i>19.11 утро</i><i>20.11 вечер</i><i>22.11 утро</i><i>24.11 вечер</i><em>Итого 58&nbsp;700</em></span><span class="q-t">У нас с сотрудником не сходится зарплата за вторую половину ноября. Вот скрин учёта самого сотрудника — сверь с CRM и найди ошибку.</span></div><div class="slot"><div class="bub in wait w1">Читаю документ<span class="dots"><i></i><i></i><i></i></span></div><div class="bub in wait w2">Думаю<span class="dots"><i></i><i></i><i></i></span></div><div class="bub in ans"><span class="ln" style="--n:0">Зарплата расходится на <b>3&nbsp;200&nbsp;₽</b>: в CRM 61&nbsp;900&nbsp;₽, в учёте сотрудника 58&nbsp;700&nbsp;₽.</span><span class="ln" style="--n:1">Причина одна: в его учёте нет вечерней смены 19 ноября. Остальные 11 смен совпадают.</span></div></div></div>
      </div>
     </div>
-   <div class="keysbox">
     <div class="keys on" data-d="0">
      <div class="kc k1"><small>Нашёл</small><b class="kc-n">3&nbsp;200&nbsp;₽</b><p>расхождение в зарплате</p></div>
-     <div class="kc k2"><small>Где</small><p><b>19 ноября, вечер</b> — в CRM смена есть, в учёте сотрудника её нет. Остальные 11 смен совпадают.</p></div>
+     <div class="kc k2"><small>Где</small><div class="sv2"><div class="sv2-h"><span>Смена</span><span>CRM</span><span>Учёт сотрудника</span></div><div class="sv2-r"><span>17 ноября, вечер</span><b>✓</b><b>✓</b></div><div class="sv2-r miss"><span>19 ноября, вечер</span><b>✓</b><b>нет</b></div><div class="sv2-r"><span>Остальные 10 смен</span><b>✓</b><b>✓</b></div><div class="sv2-f"><span>Итого</span><b>61&nbsp;900&nbsp;₽</b><b>58&nbsp;700&nbsp;₽</b></div></div></div>
      <div class="kc k3"><small>Что делать</small><p>Спросить, выходил ли сотрудник вечером 19 ноября. Если да — доплатить 3&nbsp;200&nbsp;₽.</p></div>
+    </div>
+   </div>
+  </div>
+  <div class="ex" data-d="1">
+   <p class="ex-h"><small>Пример 2 из 2</small><b>Нашёл в чеках, на чём можно заработать больше</b></p>
+   <div class="dlg-grid">
+    <div class="tgc">
+     <div class="tgc-h"><span class="tgi"><svg viewBox="0 0 24 24"><path d="M20.5 4.2 3.6 10.7c-.9.4-.9 1.1-.2 1.3l4.3 1.4 1.7 5.1c.2.6.4.8.8.8s.6-.2.9-.5l2.1-2 4.3 3.2c.8.4 1.4.2 1.6-.7l2.8-13.4c.3-1.2-.4-1.7-1.4-1.3z"/></svg></span><div><b>Ассистент</b><small>бот</small></div></div>
+     <div class="tgc-b">
+     <div class="dg" data-d="1"><div class="bub out"><span class="q-t">Разбери продажи кофейни за прошлую неделю: что из выпечки покупали и как на этом заработать больше?</span></div><div class="slot"><div class="bub in wait w2">Думаю<span class="dots"><i></i><i></i><i></i></span></div><div class="bub in ans"><span class="ln" style="--n:0">Из выпечки чаще всего брали круассан с миндалём: <b>46&nbsp;штук</b> за неделю.</span><span class="ln" style="--n:1">31 из них купили вместе с авторским капучино — это самая частая пара в чеках.</span><span class="ln" style="--n:2">При этом 64 авторских капучино ушли без выпечки. Предлагайте к нему круассан на кассе.</span></div></div></div>
+     </div>
     </div>
     <div class="keys" data-d="1">
      <div class="kc k1"><small>Нашёл</small><b class="kc-n">64&nbsp;чека</b><p>с авторским капучино без выпечки за неделю</p></div>
@@ -710,9 +767,9 @@ fbq('track', 'PageView');
 
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/engine.js?v=3123" defer></script>
+<script src="js/engine.js?v=3131" defer></script>
 <script src="js/lead.js" defer></script>
-<script src="js/blocks.js?v=3123" defer></script>
-<script src="js/scenes.js?v=3123" defer></script>
+<script src="js/blocks.js?v=3131" defer></script>
+<script src="js/scenes.js?v=3131" defer></script>
 </body>
 </html>

@@ -295,6 +295,10 @@
     tl.fromTo(c, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: "power2.out" }, 0);
   });
 
+  /* ===== «Что я делаю»: в каждой карточке услуги играет своё окно ===== */
+  $$(".a2-c .mini").forEach(function (m) { miniScene(m, m.closest(".a2"), "top 88%", "top 48%"); });
+  $$(".s6 .mini").forEach(function (m) { miniScene(m, m.closest(".s6"), "top 86%", "top 40%"); });
+
   /* ===== Кейс 1: цепочка «сотрудник → руководитель → CRM → сайт» загорается по шагам ===== */
   (function () {
     var flow = $(".kase #flow");
@@ -369,21 +373,18 @@
         var i = tl.time() < SWITCH ? 0 : 1;
         if (i !== cur) { cur = i; show(i); }
       });
-      IV.dlgGo = function (i) { // вкладка ведёт к своему месту прокрутки
-        var st = tl.scrollTrigger;
-        scrollTo({ top: st.start + (st.end - st.start) * MARK[i] / tl.duration(), behavior: "smooth" });
-      };
       return function () {
         TLS.splice(TLS.indexOf(tl), 1);
         dlg.classList.remove("sc");
-        IV.dlgGo = null;
         show(0);
       };
     });
-    mm.add("(max-width: 899px)", function () { // телефон: диалог идёт по времени с момента, когда чат вошёл в кадр
+    mm.add("(max-width: 899px)", function () { // телефон: оба примера стоят друг под другом, каждый играет по времени, когда вошёл в кадр
       show(-1);
-      ScrollTrigger.create({ trigger: dlg, start: "top 65%", once: true, onEnter: function () { show(0); } });
-      return function () { show(0); };
+      var sts = $$(".ex", dlg).map(function (ex) {
+        return ScrollTrigger.create({ trigger: ex, start: "top 65%", once: true, onEnter: function () { $$(".dg, .keys", ex).forEach(function (n) { n.classList.add("on"); }); } });
+      });
+      return function () { sts.forEach(function (s) { s.kill(); }); show(0); };
     });
   })();
 
